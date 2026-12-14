@@ -203,15 +203,16 @@
             font-size:1rem;transition:var(--transition);background:#fff
           }
 
-      /* Fix dropdown options in dark sections */
+      /* Keep selected values legible against the white form fields */
       .dark-section select.form-control {
-        color: #ffffff;
-        color-scheme: dark;
+        background-color: #ffffff;
+        color: #111827;
+        color-scheme: light;
       }
 
       .dark-section select.form-control option {
-        background-color: #252a35;
-        color: #ffffff;
+        background-color: #ffffff;
+        color: #111827;
       }
           .form-control:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 3px rgba(14,165,233,.1)}
           .form-row{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}
