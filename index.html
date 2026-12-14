@@ -146,6 +146,15 @@
           .gallery-item-content{padding:1.5rem}
           .gallery-item h4{font-size:1.125rem;margin-bottom:.5rem}
           .gallery-item p{font-size:.875rem;color:#6b7280}
+          #illustration .gallery-item img{cursor:zoom-in}
+          #illustration .gallery-item img:focus-visible{outline:3px solid var(--primary);outline-offset:-3px}
+          .art-lightbox{position:fixed;inset:0;margin:auto;max-width:96vw;max-height:96vh;width:min(1100px,96vw);border:1px solid #4b5563;border-radius:12px;padding:16px;background:#111827;color:#fff;box-shadow:0 24px 90px rgba(0,0,0,.65)}
+          .art-lightbox::backdrop{background:rgba(0,0,0,.85)}
+          .art-lightbox img{display:block;width:100%;height:auto;max-height:78vh;object-fit:contain}
+          .art-lightbox-actions{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:12px;flex-wrap:wrap}
+          .art-lightbox-actions a{color:#7dd3fc}
+          .art-lightbox-actions button{background:#374151;color:#fff;border:1px solid #6b7280;padding:8px 14px;border-radius:6px;cursor:pointer}
+          .gallery-hint{font-size:.875rem;color:#6b7280;margin-top:1rem}
 
           /* Dark group */
           .dark-group{position:relative;isolation:isolate;margin:0}
@@ -415,6 +424,7 @@
             semi-realistic portraits.
           </p>
 
+          <p class="gallery-hint">Double-click an illustration to enlarge it. On mobile, tap the artwork.</p>
           <div class="gallery">
             <div class="gallery-item">
               <img
@@ -883,7 +893,47 @@
       </footer>
     </main>
 
+    <dialog id="art-lightbox" class="art-lightbox" aria-label="Enlarged illustration">
+      <img id="art-lightbox-image" alt="" />
+      <div class="art-lightbox-actions">
+        <a id="art-lightbox-original" href="#" target="_blank" rel="noopener noreferrer">Open original full-resolution image</a>
+        <button type="button" id="art-lightbox-close">Close</button>
+      </div>
+    </dialog>
+
     <script>
+      // Illustration gallery: double-click (or tap on touchscreens) to enlarge.
+      (function setupIllustrationViewer(){
+        const dialog = document.getElementById('art-lightbox');
+        const preview = document.getElementById('art-lightbox-image');
+        const original = document.getElementById('art-lightbox-original');
+        const closeButton = document.getElementById('art-lightbox-close');
+        if (!dialog || !dialog.showModal) return;
+        const openArtwork = (img) => {
+          preview.src = img.currentSrc || img.src;
+          preview.alt = img.alt || 'Illustration';
+          original.href = img.src;
+          dialog.showModal();
+        };
+        document.querySelectorAll('#illustration .gallery-item img').forEach(img => {
+          img.tabIndex = 0;
+          img.setAttribute('role','button');
+          img.setAttribute('aria-label','Enlarge ' + (img.alt || 'illustration'));
+          img.addEventListener('dblclick', () => openArtwork(img));
+          img.addEventListener('click', () => {
+            if (window.matchMedia('(hover: none)').matches) openArtwork(img);
+          });
+          img.addEventListener('keydown', e => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              openArtwork(img);
+            }
+          });
+        });
+        closeButton.addEventListener('click', () => dialog.close());
+        dialog.addEventListener('click', e => { if (e.target === dialog) dialog.close(); });
+      })();
+
       // Set current year
       document.getElementById('year').textContent = new Date().getFullYear();
 
