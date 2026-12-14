@@ -312,6 +312,17 @@
           .transformation-video-placeholder strong{font-size:1.15rem}
           .transformation-video-placeholder p{margin-top:.6rem;max-width:54ch;line-height:1.65;color:#cbd5e1}
           .transformation-video-note{color:#64748b;font-size:.85rem;line-height:1.6;margin-top:.85rem}
+          .transformation-channel-link{flex-shrink:0;color:#0369a1;text-decoration:underline;text-underline-offset:4px;font-weight:700}
+          .transformation-video-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+          .transformation-video-card{overflow:hidden;border:1px solid #e2e8f0;border-radius:12px;background:white}
+          .transformation-video-card>img,.transformation-video-placeholder-art{display:block;width:100%;height:190px;object-fit:cover;background:#111827}
+          .transformation-video-placeholder-art{display:flex;align-items:center;justify-content:center;gap:8px;color:#e5e7eb;font-weight:900;font-size:1.7rem}
+          .transformation-video-placeholder-art span{color:#38bdf8}
+          .transformation-video-card-body{padding:18px}
+          .transformation-video-card-body h4{font-size:1.05rem;line-height:1.35;margin:.5rem 0}
+          .transformation-video-card-body p{color:#64748b;font-size:.9rem;line-height:1.55}
+          @media(max-width:850px){.transformation-video-grid{grid-template-columns:1fr 1fr}}
+          @media(max-width:600px){.transformation-video-grid{grid-template-columns:1fr}}
           @media(max-width:620px){.transformation-videos-heading{align-items:flex-start;flex-direction:column}.transformation-video-placeholder{flex-direction:column;text-align:center;align-items:center;padding:1.5rem}.transformation-play-symbol{width:62px;height:62px}}
 
           @media (max-width:720px){
@@ -703,19 +714,38 @@
             <div class="transformation-videos-heading">
               <div>
                 <span class="transformation-eyebrow">WATCH THE CREATIVE PROCESS</span>
-                <h3>Character Transformation Videos</h3>
-                <p>Future videos will explore the creative journey from character reference to finished illustration, including sketching, redesign decisions, coloring, and rendering.</p>
+                <h3>Drawing Videos &amp; Timelapses</h3>
+                <p>Selected videos from my Nostalgia ReDrawn YouTube channel, including character sketches, digital-painting timelapses, and nostalgic redraws.</p>
               </div>
-              <span class="transformation-video-status">COMING SOON</span>
+              <a class="transformation-channel-link" href="https://www.youtube.com/@nostalgia_redrawn8293" target="_blank" rel="noopener noreferrer">Visit My YouTube Channel ↗</a>
             </div>
-            <div class="transformation-video-placeholder" role="note">
-              <span class="transformation-play-symbol" aria-hidden="true">▶</span>
-              <div>
-                <strong>Process videos coming to YouTube</strong>
-                <p>Watch this space for upcoming character transformation videos. Published videos will play here alongside their project stories.</p>
-              </div>
+            <div class="transformation-video-grid">
+              <article class="transformation-video-card">
+                <img loading="lazy" src="assets/illustrations/Reiju_Vin_Paint_Finv2.jpg" alt="Reiju Vinsmoke illustration by Nostalgia ReDrawn" />
+                <div class="transformation-video-card-body">
+                  <span class="transformation-eyebrow">DIGITAL DRAWING</span>
+                  <h4>Reiju Vinsmoke — Digital Sketch Timelapse</h4>
+                  <p>Explore the drawing stages behind my One Piece character artwork.</p>
+                </div>
+              </article>
+              <article class="transformation-video-card">
+                <img loading="lazy" src="assets/illustrations/Vienna_Fin.jpg" alt="Vienna character artwork by Nostalgia ReDrawn" />
+                <div class="transformation-video-card-body">
+                  <span class="transformation-eyebrow">TIMELAPSE</span>
+                  <h4>Vienna — Timelapse</h4>
+                  <p>See a featured illustration develop across a recorded creative session.</p>
+                </div>
+              </article>
+              <article class="transformation-video-card">
+                <div class="transformation-video-placeholder-art" aria-hidden="true">NRD <span>ReDrawn</span></div>
+                <div class="transformation-video-card-body">
+                  <span class="transformation-eyebrow">NOSTALGIC REDRAW</span>
+                  <h4>Dragon Ball Z Goku — ReDrawn</h4>
+                  <p>A character reinterpretation from my Nostalgia ReDrawn video collection.</p>
+                </div>
+              </article>
             </div>
-            <p class="transformation-video-note">The featured Lieara illustration is my own work. Any videos or separate student artwork will be credited accurately, with permission sought as appropriate.</p>
+            <p class="transformation-video-note">Artwork shown above is from my portfolio, not necessarily the original video thumbnail. Individual videos will be embedded here when their exact YouTube links are confirmed. The Lieara project remains a separate case study.</p>
           </div>
           <p class="transformation-footer">More character transformation studies will be featured here as the collection grows.</p>
         </div>
