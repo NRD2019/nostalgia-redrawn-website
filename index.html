@@ -279,6 +279,39 @@
             #shop .shop-category-heading{align-items:flex-start;flex-direction:column}
           }
 
+          /* Character Transformations */
+          #character-transformations{padding:var(--section-gap-desktop) 0}
+          .transformation-project{margin-top:2rem;background:#fff;border:1px solid #e5e7eb;border-radius:var(--border-radius);overflow:hidden;box-shadow:0 8px 30px rgba(0,0,0,.07)}
+          .transformation-heading{padding:28px 32px 20px}
+          .transformation-heading h3{font-size:clamp(1.4rem,2.6vw,2rem);margin:.6rem 0 .25rem}
+          .transformation-heading p{color:#64748b}
+          .transformation-eyebrow{font-size:.72rem;font-weight:800;letter-spacing:.17em;color:#0284c7}
+          .transformation-visuals{display:grid;grid-template-columns:1fr 1fr;gap:20px;padding:0 32px}
+          .transformation-visuals > div{min-width:0}
+          .transformation-panel-label{display:flex;align-items:center;gap:10px;font-size:.85rem;font-weight:700;margin-bottom:12px}
+          .transformation-panel-label span{color:#0284c7;letter-spacing:.1em}
+          .transformation-pending{min-height:430px;height:100%;padding:32px;background:#f0f3f7;border:1px dashed #aab6c5;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:12px}
+          .transformation-pending-icon{font-size:3rem;color:#94a3b8}
+          .transformation-pending p{max-width:32ch;color:#64748b}
+          .transformation-artwork{display:block;background:#151925;border-radius:12px;overflow:hidden}
+          .transformation-artwork img{display:block;width:100%;height:430px;object-fit:contain}
+          .transformation-artwork:focus-visible{outline:3px solid #0284c7;outline-offset:3px}
+          .transformation-view-hint{font-size:.8rem;color:#64748b;margin-top:.5rem}
+          .transformation-story{display:grid;grid-template-columns:1fr 1fr;gap:36px;padding:30px 32px}
+          .transformation-story h4{font-size:1.1rem;margin-bottom:.7rem}
+          .transformation-story p{color:#4b5563;line-height:1.7}
+          .transformation-context-note{margin-top:.75rem;font-size:.9rem}
+          .transformation-footer{margin-top:1rem;color:#64748b;font-size:.9rem}
+          @media (max-width:720px){
+            #character-transformations{padding:var(--section-gap-mobile) 0}
+            .transformation-visuals,.transformation-story{grid-template-columns:1fr}
+            .transformation-heading{padding:22px 20px}
+            .transformation-visuals{padding:0 20px;gap:24px}
+            .transformation-story{padding:24px 20px;gap:22px}
+            .transformation-pending{min-height:260px}
+            .transformation-artwork img{height:auto;max-height:500px}
+          }
+
           /* About */
           .about-hero{display:grid;grid-template-columns:minmax(220px,260px) minmax(0,480px);gap:32px;align-items:stretch;justify-content:center;margin-bottom:48px}
           .about-panel{background:var(--text-dark);color:#fff;padding:32px;border-radius:var(--border-radius);display:flex;align-items:center;justify-content:center;min-height:360px}
@@ -378,6 +411,7 @@
         </ul>
         <ul class="nav-sub">
           <li><a href="#illustration">Illustration</a></li>
+          <li><a href="#character-transformations">Transformations</a></li>
           <li><a href="#graphic-design">Graphic Design</a></li>
           <li><a href="#3d-design">3D Design</a></li>
         </ul>
@@ -605,6 +639,54 @@
               </div>
             </div>
           </div>
+        </div>
+      </section>
+
+      <!-- Character Transformations -->
+      <section id="character-transformations">
+        <div class="container">
+          <div class="kicker">BEHIND THE ART</div>
+          <h2>Character Transformations</h2>
+          <p class="lede">From a creative brief or character reference to a fully rendered interpretation. Explore how I develop a character's expression, atmosphere, and visual story.</p>
+
+          <article class="transformation-project">
+            <div class="transformation-heading">
+              <div>
+                <span class="transformation-eyebrow">FEATURED CHARACTER STUDY</span>
+                <h3>Lieara — Reimagining an Original Character</h3>
+                <p>Character reinterpretation • Community art project</p>
+              </div>
+            </div>
+            <div class="transformation-visuals">
+              <div class="transformation-reference">
+                <div class="transformation-panel-label"><span>01</span> Original reference</div>
+                <div class="transformation-pending" role="note">
+                  <span class="transformation-pending-icon" aria-hidden="true">✧</span>
+                  <strong>Reference artwork pending permission</strong>
+                  <p>The original character drawing will appear here once its creator approves public display.</p>
+                </div>
+              </div>
+              <div class="transformation-finished">
+                <div class="transformation-panel-label"><span>02</span> My reinterpretation</div>
+                <a class="transformation-artwork" href="assets/shop/source%20art/custom-oc-art.jpg" target="_blank" rel="noopener noreferrer" aria-label="Open Lieara finished character illustration at full resolution">
+                  <img loading="lazy" src="assets/shop/source%20art/custom-oc-art.jpg" alt="Lieara: finished character interpretation with flowing pastel hair and dramatic fantasy styling" />
+                </a>
+                <p class="transformation-view-hint">Select the artwork to view the original image.</p>
+              </div>
+            </div>
+            <div class="transformation-story">
+              <div>
+                <h4>The creative process</h4>
+                <p>Lieara began as an original character created by a Reddit community member. I volunteered to reinterpret the character, developing a new illustration with more detailed anatomy, flowing hair, dynamic posing, and atmospheric color and lighting.</p>
+              </div>
+              <div>
+                <h4>Credits &amp; context</h4>
+                <p>Original character and initial concept: Reddit community member. Redesign, illustration, and rendering: Nostalgia ReDrawn. This is a portfolio study, not a commercially licensed character.</p>
+                <p class="transformation-context-note">Original Reddit comments, references, and feedback can be added with the participants' permission and appropriate attribution.</p>
+              </div>
+            </div>
+          </article>
+          <p class="transformation-footer">More character transformation studies will be featured here as the collection grows.</p>
         </div>
       </section>
 
