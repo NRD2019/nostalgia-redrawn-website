@@ -146,8 +146,8 @@
           .gallery-item-content{padding:1.5rem}
           .gallery-item h4{font-size:1.125rem;margin-bottom:.5rem}
           .gallery-item p{font-size:.875rem;color:#6b7280}
-          #illustration .gallery-item img,#graphic-design .gallery-item img{cursor:zoom-in}
-          #illustration .gallery-item img:focus-visible,#graphic-design .gallery-item img:focus-visible{outline:3px solid var(--primary);outline-offset:-3px}
+          #illustration .gallery-item img,#graphic-design .gallery-item img,#3d-design .gallery-item img{cursor:zoom-in}
+          #illustration .gallery-item img:focus-visible,#graphic-design .gallery-item img:focus-visible,#3d-design .gallery-item img:focus-visible{outline:3px solid var(--primary);outline-offset:-3px}
           .art-lightbox{position:fixed;inset:0;margin:auto;max-width:96vw;max-height:96vh;width:min(1100px,96vw);border:1px solid #4b5563;border-radius:12px;padding:16px;background:#111827;color:#fff;box-shadow:0 24px 90px rgba(0,0,0,.65)}
           .art-lightbox::backdrop{background:rgba(0,0,0,.85)}
           .art-lightbox img{display:block;width:100%;height:auto;max-height:78vh;object-fit:contain}
@@ -155,6 +155,11 @@
           .art-lightbox-actions a{color:#7dd3fc}
           .art-lightbox-actions button{background:#374151;color:#fff;border:1px solid #6b7280;padding:8px 14px;border-radius:6px;cursor:pointer}
           .gallery-hint{font-size:.875rem;color:#6b7280;margin-top:1rem}
+          .project-documents{margin-top:2.5rem;padding:1.5rem;border-radius:var(--border-radius);background:#fff;box-shadow:0 4px 20px rgba(0,0,0,.06)}
+          .project-documents h3{font-size:1.25rem;margin-bottom:.5rem}
+          .project-documents p{color:#6b7280;margin-bottom:1rem}
+          .project-documents ul{list-style:disc;padding-left:1.5rem;display:grid;gap:.65rem}
+          .project-documents a{color:#2563eb;text-decoration:underline;text-underline-offset:3px}
           .art-lightbox-image-area{position:relative;display:flex;align-items:center;justify-content:center;min-height:200px}
           .art-lightbox-image-area img{max-width:100%;max-height:72vh;width:auto;height:auto;object-fit:contain}
           .art-lightbox-nav{position:absolute;top:50%;transform:translateY(-50%);z-index:2;display:grid;place-items:center;width:46px;height:54px;border:1px solid #94a3b8;border-radius:10px;background:rgba(17,24,39,.85);color:#fff;font-size:2rem;cursor:pointer}
@@ -723,47 +728,117 @@
             renders and immersive environments.
           </p>
 
+          <p class="gallery-hint">Double-click a 3D rendering to enlarge it and use the arrows to browse. On mobile, tap and swipe.</p>
           <div class="gallery">
             <div class="gallery-item">
-              <img
-                src="https://picsum.photos/seed/3d1/400/300.jpg"
-                alt="3D exhibit"
-              />
+              <img loading="lazy" src="assets/3d-design/4073---HANSA---10x20-exhibit-concept-1.jpg" alt="HANSA — 10×20 Exhibit, View 1" />
               <div class="gallery-item-content">
-                <h4>History Museum Exhibit</h4>
-                <p>Interactive 3D installation</p>
+                <h4>HANSA — 10×20 Exhibit, View 1</h4>
+                <p>Exhibit concept</p>
               </div>
             </div>
             <div class="gallery-item">
-              <img
-                src="https://picsum.photos/seed/3d2/400/300.jpg"
-                alt="Product visualization"
-              />
+              <img loading="lazy" src="assets/3d-design/Nespresso--counter-concept--1-6-17-1.jpg" alt="Nespresso Counter — View 1" />
               <div class="gallery-item-content">
-                <h4>Smart Watch Launch</h4>
-                <p>Product visualization</p>
+                <h4>Nespresso Counter — View 1</h4>
+                <p>Retail counter concept</p>
               </div>
             </div>
             <div class="gallery-item">
-              <img
-                src="https://picsum.photos/seed/3d3/400/300.jpg"
-                alt="POP display"
-              />
+              <img loading="lazy" src="assets/3d-design/POS_Display_Final_5.jpg" alt="Point-of-Sale Display — View 5" />
               <div class="gallery-item-content">
-                <h4>Retail POP Display</h4>
-                <p>Point of purchase design</p>
+                <h4>Point-of-Sale Display — View 5</h4>
+                <p>Retail display design</p>
               </div>
             </div>
             <div class="gallery-item">
-              <img
-                src="https://picsum.photos/seed/3d4/400/300.jpg"
-                alt="Architectural viz"
-              />
+              <img loading="lazy" src="assets/3d-design/1.png" alt="3D Design — Render 1" />
               <div class="gallery-item-content">
-                <h4>Urban Development</h4>
-                <p>Architectural visualization</p>
+                <h4>3D Design — Render 1</h4>
+                <p>3D design visualization</p>
               </div>
             </div>
+            <div class="gallery-item">
+              <img loading="lazy" src="assets/3d-design/4073---HANSA---10x20-exhibit-concept-3.jpg" alt="HANSA — 10×20 Exhibit, View 3" />
+              <div class="gallery-item-content">
+                <h4>HANSA — 10×20 Exhibit, View 3</h4>
+                <p>Exhibit concept</p>
+              </div>
+            </div>
+            <div class="gallery-item">
+              <img loading="lazy" src="assets/3d-design/FG_truck_2.jpg" alt="FG Truck — View 2" />
+              <div class="gallery-item-content">
+                <h4>FG Truck — View 2</h4>
+                <p>Vehicle visualization</p>
+              </div>
+            </div>
+            <div class="gallery-item">
+              <img loading="lazy" src="assets/3d-design/Nespresso--counter-concept--1-6-17-10.jpg" alt="Nespresso Counter — View 10" />
+              <div class="gallery-item-content">
+                <h4>Nespresso Counter — View 10</h4>
+                <p>Retail counter concept</p>
+              </div>
+            </div>
+            <div class="gallery-item">
+              <img loading="lazy" src="assets/3d-design/Nespresso--counter-concept--1-6-17-11.jpg" alt="Nespresso Counter — View 11" />
+              <div class="gallery-item-content">
+                <h4>Nespresso Counter — View 11</h4>
+                <p>Retail counter concept</p>
+              </div>
+            </div>
+            <div class="gallery-item">
+              <img loading="lazy" src="assets/3d-design/Nespresso--counter-concept--1-6-17-2.jpg" alt="Nespresso Counter — View 2" />
+              <div class="gallery-item-content">
+                <h4>Nespresso Counter — View 2</h4>
+                <p>Retail counter concept</p>
+              </div>
+            </div>
+            <div class="gallery-item">
+              <img loading="lazy" src="assets/3d-design/Nespresso--counter-concept--1-6-17-3.jpg" alt="Nespresso Counter — View 3" />
+              <div class="gallery-item-content">
+                <h4>Nespresso Counter — View 3</h4>
+                <p>Retail counter concept</p>
+              </div>
+            </div>
+            <div class="gallery-item">
+              <img loading="lazy" src="assets/3d-design/POS_Display_1.jpg" alt="Point-of-Sale Display — View 1" />
+              <div class="gallery-item-content">
+                <h4>Point-of-Sale Display — View 1</h4>
+                <p>Retail display design</p>
+              </div>
+            </div>
+            <div class="gallery-item">
+              <img loading="lazy" src="assets/3d-design/POS_Display_Final_3_blur.jpg" alt="Point-of-Sale Display — View 3" />
+              <div class="gallery-item-content">
+                <h4>Point-of-Sale Display — View 3</h4>
+                <p>Retail display design</p>
+              </div>
+            </div>
+            <div class="gallery-item">
+              <img loading="lazy" src="assets/3d-design/bottle_presentation_labels.jpg" alt="Bottle Presentation &amp; Labels" />
+              <div class="gallery-item-content">
+                <h4>Bottle Presentation &amp; Labels</h4>
+                <p>3D design visualization</p>
+              </div>
+            </div>
+            <div class="gallery-item">
+              <img loading="lazy" src="assets/3d-design/fg_truck.jpg" alt="FG Truck" />
+              <div class="gallery-item-content">
+                <h4>FG Truck</h4>
+                <p>Vehicle visualization</p>
+              </div>
+            </div>
+          </div>
+          <div class="project-documents">
+            <h3>Project Presentation Documents</h3>
+            <p>Additional exhibit and kiosk concept sheets in PDF format.</p>
+            <ul>
+            <li><a href="assets/3d-design/4073%20-%20HANSA%20-%2010x20%20exhibit%20concept.pdf" target="_blank" rel="noopener noreferrer">4073 - HANSA - 10x20 exhibit concept</a> (PDF)</li>
+            <li><a href="assets/3d-design/Kiosk%20concept%20v1.1.pdf" target="_blank" rel="noopener noreferrer">Kiosk concept v1.1</a> (PDF)</li>
+            <li><a href="assets/3d-design/Nespresso%20%20counter%20concept%20%201-6-17.pdf" target="_blank" rel="noopener noreferrer">Nespresso  counter concept  1-6-17</a> (PDF)</li>
+            <li><a href="assets/3d-design/SellMark%20-%2040x40%20exhibit%20concept%20-%20view%201%20option%20A.pdf" target="_blank" rel="noopener noreferrer">SellMark - 40x40 exhibit concept - view 1 option A</a> (PDF)</li>
+            <li><a href="assets/3d-design/SellMark%20-%20product%20kiosk%20concept%20v1.1.pdf" target="_blank" rel="noopener noreferrer">SellMark - product kiosk concept v1.1</a> (PDF)</li>
+            </ul>
           </div>
         </div>
       </section>
@@ -1125,7 +1200,7 @@
           if (!dialog.open) dialog.showModal();
           closeButton.focus();
         };
-        ['illustration','graphic-design'].forEach(sectionId => {
+        ['illustration','graphic-design','3d-design'].forEach(sectionId => {
           const galleryImages = Array.from(document.querySelectorAll('#' + sectionId + ' .gallery-item img'));
           galleryImages.forEach((img,index) => {
             img.tabIndex = 0;
