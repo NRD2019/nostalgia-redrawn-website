@@ -1,0 +1,1014 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Nostalgia ReDrawn — Creative Studio Portfolio</title>
+    <meta
+      name="description"
+      content="Bold cinematic visuals and storytelling through illustration, graphic design, and 3D art. Commission work, tutoring, and shop available."
+    />
+    <meta property="og:image" content="Reiju_Vin_Paint_Finv2.jpg" />
+
+    <style>
+          :root{
+            --primary:#0ea5e9;
+            --secondary:#f59e0b;
+            --bg-light:#f7f7f8;
+            --bg-dark:#0f1420;
+            --text-dark:#1a1a1a;
+            --text-light:#e5e7eb;
+            --sidebar-w:260px;
+            --content-max:1200px;
+            --section-gap-desktop:120px;
+            --section-gap-mobile:64px;
+            --kicker-gap:40px;
+            --border-radius:.5rem;
+            --transition:all .3s cubic-bezier(.4,0,.2,1);
+            --site-bg-url:url('AFK-Arena-Nara_Final.jpg');
+            --page-tint:rgba(247,247,248,.95);
+            /* Max % the hero image card will shrink as you scroll past the section */
+            --hero-shrink-max:0.12; /* 12% */
+          }
+
+          *{margin:0;padding:0;box-sizing:border-box}
+          html{scroll-behavior:smooth}
+          body{
+            font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Oxygen,Ubuntu,sans-serif;
+            background:transparent;color:var(--text-dark);line-height:1.65;font-size:18px;overflow-x:hidden
+          }
+          body::before{
+            content:"";position:fixed;inset:0;background-image:var(--site-bg-url);
+            background-size:cover;background-position:center;background-repeat:no-repeat;z-index:-2
+          }
+          body::after{content:"";position:fixed;inset:0;background:var(--page-tint);z-index:-1}
+
+          /* Sidebar */
+          .sidebar{
+            position:fixed;top:0;left:0;width:var(--sidebar-w);height:100vh;background:#fff;
+            border-right:1px solid #e5e7eb;padding:24px;overflow-y:auto;z-index:100
+          }
+          .brand{font-size:1.25rem;font-weight:700;color:var(--text-dark);margin-bottom:24px;letter-spacing:-.5px}
+          .nav-main{list-style:none;margin-bottom:24px}
+          .nav-main li{margin-bottom:12px}
+          .nav-main a{
+            color:var(--text-dark);text-decoration:none;font-size:.95rem;font-weight:500;display:block;
+            padding:.5rem 1rem;border-radius:var(--border-radius);transition:var(--transition)
+          }
+          .nav-main a:hover,.nav-main a:focus-visible{
+            background:var(--bg-light);color:var(--primary);outline:2px solid var(--primary);outline-offset:2px
+          }
+          .nav-sub{list-style:none;border-top:1px solid #e5e7eb;padding-top:12px}
+          .nav-sub li{margin-bottom:1rem}
+          .nav-sub a{color:#6b7280;font-size:.875rem;font-weight:400}
+
+          /* Main Content */
+          .main-content{margin-left:var(--sidebar-w);min-height:100vh}
+          .container{max-width:var(--content-max);margin:0 auto;padding:0 32px}
+
+          /* Kicker */
+          .kicker{
+            display:flex;align-items:center;gap:1rem;margin-bottom:24px;opacity:.7;font-size:.875rem;
+            text-transform:uppercase;letter-spacing:.05em
+          }
+          .kicker::before{content:'';flex:1;height:1px;background:#d1d5db}
+          .kicker::after{content:'';width:4px;height:4px;border-radius:50%;background:var(--primary)}
+
+          /* Sections */
+          section{padding:var(--section-gap-desktop) 0}
+          h1{font-size:clamp(56px,10vw,120px);font-weight:700;line-height:1.1;letter-spacing:-.03em;margin-bottom:var(--kicker-gap)}
+          h2{font-size:clamp(36px,6vw,64px);font-weight:700;line-height:1.1;letter-spacing:-.02em;margin-bottom:var(--kicker-gap)}
+          .lede{font-size:1.125rem;color:#6b7280;max-width:600px;margin-bottom:var(--section-gap-desktop)}
+
+          /* Hero */
+          .hero{
+            position:relative;min-height:100vh;display:flex;flex-direction:column;justify-content:center;
+            padding:var(--section-gap-desktop) 0 48px 0
+          }
+          .hero-content{margin-bottom:24px;position:relative;z-index:2}
+          .hero-ctas{display:inline-flex;gap:1rem;margin-top:1.25rem;position:relative;z-index:2}
+
+          .hero-image{
+            position:relative;height:70vh;border-radius:var(--border-radius);overflow:hidden;
+            box-shadow:0 20px 60px rgba(0,0,0,.15);
+            transform-origin:center top; /* pin the top so it doesn't slide under CTAs */
+            will-change:transform;z-index:1;pointer-events:none
+          }
+          .hero-image img{
+            width:100%;height:100%;object-fit:cover;animation:kenBurns 12s ease-in-out infinite alternate
+          }
+          @keyframes kenBurns{
+            0%{transform:scale(1) translate(0,0)}
+            100%{transform:scale(1.1) translate(-2%,-2%)}
+          }
+          .hero-image::after{
+            content:'';position:absolute;inset:0;
+            background:radial-gradient(circle at center,transparent 30%,rgba(0,0,0,.3) 100%)
+          }
+
+          .btn{
+            padding:.75rem 2rem;border-radius:var(--border-radius);text-decoration:none;font-weight:600;
+            transition:var(--transition);display:inline-block;cursor:pointer;border:2px solid transparent
+          }
+          .btn-primary{background:var(--primary);color:#fff}
+          .btn-primary:hover,.btn-primary:focus-visible{
+            background:#0284c7;transform:translateY(-2px);box-shadow:0 10px 20px rgba(14,165,233,.3)
+          }
+          .btn-ghost{background:rgba(255,255,255,.9);color:var(--text-dark);border:2px solid #fff}
+          .btn-ghost:hover,.btn-ghost:focus-visible{
+            background:#fff;transform:translateY(-2px);box-shadow:0 10px 20px rgba(0,0,0,.1)
+          }
+
+          /* Work cards, galleries, etc. (unchanged) */
+          #work{padding-top:48px}
+          .cases{display:flex;flex-direction:column;gap:32px}
+          .case{
+            display:grid;grid-template-columns:46% 54%;gap:24px;background:#fff;border-radius:var(--border-radius);
+            overflow:hidden;box-shadow:0 4px 20px rgba(0,0,0,.08);transition:var(--transition);cursor:pointer
+          }
+          .case:hover{transform:translateY(-4px);box-shadow:0 12px 40px rgba(0,0,0,.12)}
+          .case:hover .case-image img{transform:scale(1.05)}
+          .case-image{overflow:hidden;height:360px}
+          .case-image img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+          .case-content{padding:24px;display:flex;flex-direction:column;justify-content:center}
+          .case h3{font-size:1.5rem;margin-bottom:1rem}
+          .case p{color:#6b7280;margin-bottom:1.5rem}
+          .tags{display:flex;flex-wrap:wrap;gap:.5rem}
+          .tag{padding:.5rem 1rem;background:var(--bg-light);border-radius:9999px;font-size:.875rem;color:var(--text-dark)}
+
+          .gallery{
+            display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+            gap:var(--section-gap-desktop);margin-top:var(--section-gap-desktop)
+          }
+          .gallery-item{background:#fff;border-radius:var(--border-radius);overflow:hidden;box-shadow:0 4px 20px rgba(0,0,0,.08);transition:var(--transition)}
+          .gallery-item:hover{transform:translateY(-4px);box-shadow:0 12px 40px rgba(0,0,0,.12)}
+          .gallery-item img{width:100%;height:200px;object-fit:cover}
+          .gallery-item-content{padding:1.5rem}
+          .gallery-item h4{font-size:1.125rem;margin-bottom:.5rem}
+          .gallery-item p{font-size:.875rem;color:#6b7280}
+
+          /* Dark group */
+          .dark-group{position:relative;isolation:isolate;margin:0}
+          .dark-group::before{
+            content:"";position:absolute;top:0;bottom:0;left:calc(-1 * var(--sidebar-w));right:0;
+            background:
+              radial-gradient(1200px 600px at 60% -10%,rgba(255,255,255,.06),transparent 60%),
+              radial-gradient(1200px 600px at 20% 110%,rgba(255,255,255,.04),transparent 60%),
+              var(--bg-dark);
+            z-index:0
+          }
+          .dark-section{position:relative;z-index:1;color:var(--text-light);background:transparent;padding:var(--section-gap-desktop) 0}
+          .dark-section .kicker{color:#9ca3af}
+          .dark-section .kicker::before{background:#3b4454}
+          .dark-section .lede{color:#9ca3af}
+          .dark-section h2,.dark-section h3{color:#fff}
+
+          /* Forms */
+          .form-group{margin-bottom:1.5rem}
+          .form-group label{display:block;margin-bottom:.5rem;font-weight:500}
+          .form-control{
+            width:100%;padding:.75rem;border:1px solid #d1d5db;border-radius:var(--border-radius);
+            font-size:1rem;transition:var(--transition);background:#fff
+          }
+
+      /* Fix dropdown options in dark sections */
+      .dark-section select.form-control {
+        color: #ffffff;
+        color-scheme: dark;
+      }
+
+      .dark-section select.form-control option {
+        background-color: #252a35;
+        color: #ffffff;
+      }
+          .form-control:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 3px rgba(14,165,233,.1)}
+          .form-row{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}
+
+          /* Badges */
+          .badges{display:flex;flex-wrap:wrap;gap:1rem;margin-bottom:var(--section-gap-desktop)}
+          .badge{
+            padding:.5rem 1rem;background:rgba(14,165,233,.1);border:1px solid rgba(14,165,233,.2);
+            border-radius:var(--border-radius);font-size:.875rem;color:var(--primary)
+          }
+          .dark-section .badge{background:rgba(14,165,233,.2);border-color:rgba(14,165,233,.3)}
+
+          /* Tutoring */
+          .tutoring-grid{display:grid;grid-template-columns:1fr 1fr;gap:var(--section-gap-desktop);margin-top:var(--section-gap-desktop)}
+          .tutoring-card{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:var(--border-radius);padding:var(--section-gap-desktop)}
+          .tutoring-card h3{margin-bottom:1.5rem}
+          .tutoring-card ul{list-style:none}
+          .tutoring-card li{padding:.5rem 0;position:relative;padding-left:1.5rem}
+          .tutoring-card li::before{content:'✓';position:absolute;left:0;color:var(--secondary)}
+
+          /* Shop */
+          .products{display:grid;grid-template-columns:repeat(5,1fr);gap:24px;margin-top:var(--section-gap-desktop)}
+          .product{
+            background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:var(--border-radius);
+            padding:1rem;text-align:center;transition:var(--transition)
+          }
+          .product:hover{background:rgba(255,255,255,.1);transform:translateY(-2px)}
+          .product img{width:100%;height:120px;object-fit:cover;border-radius:var(--border-radius);margin-bottom:.75rem}
+          .product h4{font-size:.875rem;margin-bottom:.5rem}
+          .product .price{color:var(--secondary);font-weight:600}
+
+          /* About */
+          .about-hero{display:grid;grid-template-columns:300px 1fr;gap:var(--section-gap-desktop);margin-bottom:var(--section-gap-desktop)}
+          .about-panel{background:var(--text-dark);color:#fff;padding:var(--section-gap-desktop);border-radius:var(--border-radius);display:flex;align-items:center;justify-content:center}
+          .about-panel h2{font-size:.875rem;letter-spacing:.1em}
+          .about-portrait{height:400px;border-radius:var(--border-radius);overflow:hidden}
+          .about-portrait img{width:100%;height:100%;object-fit:cover;filter:grayscale(100%)}
+          .about-content{max-width:70ch}
+          .about-name{font-size:.875rem;letter-spacing:.2em;text-transform:uppercase;color:#6b7280;margin-top:var(--section-gap-desktop)}
+
+          /* Contact + Footer */
+          .contact-card{background:#fff;border-radius:var(--border-radius);padding:var(--section-gap-desktop);box-shadow:0 4px 20px rgba(0,0,0,.08);max-width:600px;margin:0 auto}
+          footer{padding:var(--section-gap-desktop) 0;text-align:center;color:#6b7280;font-size:.875rem}
+
+          /* Instant estimate card */
+          .estimate-card{
+            margin-top:1.25rem;padding:1rem 1.25rem;border-radius:var(--border-radius);
+            background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);color:var(--text-light)
+          }
+          .dark-section .estimate-card{background:rgba(255,255,255,.06)}
+          .estimate-card h3{margin:0 0 .5rem;font-size:1rem;letter-spacing:.02em;color:#fff}
+          .estimate-list{margin:.5rem 0 0 1rem}
+
+          /* Responsive */
+          @media (max-width:1024px){
+            .sidebar{transform:translateX(-100%);transition:transform .3s ease;padding:var(--section-gap-mobile)}
+            .sidebar.open{transform:translateX(0)}
+            .main-content{margin-left:0}
+            .container{padding:0 20px}
+            section{padding:var(--section-gap-mobile) 0}
+            .dark-section{padding:var(--section-gap-mobile) 0}
+            .menu-toggle{
+              display:block;position:fixed;top:var(--section-gap-mobile);left:var(--section-gap-mobile);
+              z-index:101;background:#fff;border:1px solid #e5e7eb;padding:.5rem;border-radius:var(--border-radius);cursor:pointer
+            }
+            .hero{padding-bottom:32px}
+            #work{padding-top:32px}
+            .case{grid-template-columns:1fr}
+            .case-image{height:200px}
+            .about-hero{grid-template-columns:1fr}
+            .tutoring-grid,.form-row{grid-template-columns:1fr}
+            .hero-ctas{flex-direction:column;gap:.75rem}
+            .products{grid-template-columns:repeat(2,1fr)}
+          }
+          @media (min-width:1025px){.menu-toggle{display:none}}
+          @media (max-width:1200px){.products{grid-template-columns:repeat(3,1fr)}}
+          @media (max-width:768px){.products{grid-template-columns:1fr}}
+
+          /* Reduced motion */
+          @media (prefers-reduced-motion:reduce){
+            *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
+          }
+    </style>
+  </head>
+  <body>
+    <!-- Mobile Menu Toggle -->
+    <button class="menu-toggle" onclick="toggleMenu()" aria-label="Toggle menu">
+      <svg
+        width="24"
+        height="24"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+      >
+        <line x1="3" y1="6" x2="21" y2="6"></line>
+        <line x1="3" y1="12" x2="21" y2="12"></line>
+        <line x1="3" y1="18" x2="21" y2="18"></line>
+      </svg>
+    </button>
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">NRD</div>
+      <nav>
+        <ul class="nav-main">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#work">Work</a></li>
+          <li><a href="#commissions">Commissions</a></li>
+          <li><a href="#tutoring">Tutoring</a></li>
+          <li><a href="#shop">Shop</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+        <ul class="nav-sub">
+          <li><a href="#illustration">Illustration</a></li>
+          <li><a href="#graphic-design">Graphic Design</a></li>
+          <li><a href="#3d-design">3D Design</a></li>
+        </ul>
+      </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- Hero -->
+      <section id="home" class="hero">
+        <div class="container">
+          <div class="hero-content">
+            <h1>Nostalgia ReDrawn.</h1>
+            <p class="lede">
+              We transform memories into cinematic visual stories through bold
+              illustration, design, and 3D art.
+            </p>
+            <div class="hero-ctas">
+              <a href="#commissions" class="btn btn-primary"
+                >Start a project ↗</a
+              >
+              <a href="#work" class="btn btn-ghost">See my work</a>
+            </div>
+          </div>
+
+          <!-- This card shrinks in place while scrolling past the hero section -->
+          <div class="hero-image" data-hero-card>
+            <img src="Reiju_Vin_Paint_Finv2.jpg" alt="Cinematic hero image" />
+          </div>
+        </div>
+      </section>
+
+      <!-- Work -->
+      <section id="work">
+        <div class="container">
+          <div class="kicker">SIGNATURE WORK</div>
+          <h2>Fan Art, OCs, and Sketches.</h2>
+          <p class="lede">
+            Browse categories below to explore my signature work across
+            different styles.
+          </p>
+
+          <div class="cases">
+            <div class="case" onclick="scrollToSection('illustration')">
+              <div class="case-image">
+                <<img
+                  src="Baiken_paintprep.png"
+                  alt="Baiken from Guilty Gear - Character Illustration"
+                />
+              </div>
+              <div class="case-content">
+                <h3>Illustration</h3>
+                <p>
+                  Bringing characters and concepts to life with semi-realistic
+                  portraiture and whimsical children's book styles.
+                </p>
+                <div class="tags">
+                  <span class="tag">Portraits</span>
+                  <span class="tag">Semi-realism</span>
+                  <span class="tag">Children's style</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="case" onclick="scrollToSection('graphic-design')">
+              <div class="case-image">
+                <img
+                  src="https://picsum.photos/seed/graphic-main/600/360.jpg"
+                  alt="Graphic design work"
+                />
+              </div>
+              <div class="case-content">
+                <h3>Graphic Design</h3>
+                <p>
+                  Crafting memorable brand identities and compelling visual
+                  communications that stand the test of time.
+                </p>
+                <div class="tags">
+                  <span class="tag">Branding</span>
+                  <span class="tag">Logos</span>
+                  <span class="tag">Layouts</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="case" onclick="scrollToSection('3d-design')">
+              <div class="case-image">
+                <img
+                  src="https://picsum.photos/seed/3d-main/600/360.jpg"
+                  alt="3D design work"
+                />
+              </div>
+              <div class="case-content">
+                <h3>3D Design</h3>
+                <p>
+                  Creating immersive three-dimensional experiences for exhibits,
+                  product visualization, and point-of-purchase displays.
+                </p>
+                <div class="tags">
+                  <span class="tag">Exhibit</span>
+                  <span class="tag">POP</span>
+                  <span class="tag">Product viz</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Illustration Gallery -->
+      <section id="illustration">
+        <div class="container">
+          <div class="kicker">ILLUSTRATION</div>
+          <h2>Character & Concept Art</h2>
+          <p class="lede">
+            From heartwarming children's illustrations to striking
+            semi-realistic portraits.
+          </p>
+
+          <div class="gallery">
+            <div class="gallery-item">
+              <img
+                src="https://picsum.photos/seed/illust1/400/300.jpg"
+                alt="Portrait illustration"
+              />
+              <div class="gallery-item-content">
+                <h4>Ethereal Portrait</h4>
+                <p>Semi-realistic character study</p>
+              </div>
+            </div>
+            <div class="gallery-item">
+              <img
+                src="https://picsum.photos/seed/illust2/400/300.jpg"
+                alt="Children's book illustration"
+              />
+              <div class="gallery-item-content">
+                <h4>Wonderland Adventures</h4>
+                <p>Children's book series</p>
+              </div>
+            </div>
+            <div class="gallery-item">
+              <img
+                src="https://picsum.photos/seed/illust3/400/300.jpg"
+                alt="Concept art"
+              />
+              <div class="gallery-item-content">
+                <h4>Urban Dreams</h4>
+                <p>Concept art collection</p>
+              </div>
+            </div>
+            <div class="gallery-item">
+              <img
+                src="https://picsum.photos/seed/illust4/400/300.jpg"
+                alt="Fantasy illustration"
+              />
+              <div class="gallery-item-content">
+                <h4>Mystic Realms</h4>
+                <p>Fantasy character design</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Graphic Design Gallery -->
+      <section id="graphic-design">
+        <div class="container">
+          <div class="kicker">GRAPHIC DESIGN</div>
+          <h2>Brand & Visual Identity</h2>
+          <p class="lede">
+            Crafting visual languages that communicate brand stories with
+            clarity and impact.
+          </p>
+
+          <div class="gallery">
+            <div class="gallery-item">
+              <img
+                src="https://picsum.photos/seed/graphic1/400/300.jpg"
+                alt="Brand identity"
+              />
+              <div class="gallery-item-content">
+                <h4>Tech Startup Rebrand</h4>
+                <p>Complete visual identity system</p>
+              </div>
+            </div>
+            <div class="gallery-item">
+              <img
+                src="https://picsum.photos/seed/graphic2/400/300.jpg"
+                alt="Logo design"
+              />
+              <div class="gallery-item-content">
+                <h4>Artisan Coffee Co.</h4>
+                <p>Logo & packaging design</p>
+              </div>
+            </div>
+            <div class="gallery-item">
+              <img
+                src="https://picsum.photos/seed/graphic3/400/300.jpg"
+                alt="Editorial layout"
+              />
+              <div class="gallery-item-content">
+                <h4>Modern Magazine</h4>
+                <p>Editorial layout design</p>
+              </div>
+            </div>
+            <div class="gallery-item">
+              <img
+                src="https://picsum.photos/seed/graphic4/400/300.jpg"
+                alt="Poster series"
+              />
+              <div class="gallery-item-content">
+                <h4>Festival Posters</h4>
+                <p>Event promotional series</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3D Design Gallery -->
+      <section id="3d-design">
+        <div class="container">
+          <div class="kicker">3D DESIGN</div>
+          <h2>Three-Dimensional Experiences</h2>
+          <p class="lede">
+            Bringing ideas to life in three dimensions with photorealistic
+            renders and immersive environments.
+          </p>
+
+          <div class="gallery">
+            <div class="gallery-item">
+              <img
+                src="https://picsum.photos/seed/3d1/400/300.jpg"
+                alt="3D exhibit"
+              />
+              <div class="gallery-item-content">
+                <h4>History Museum Exhibit</h4>
+                <p>Interactive 3D installation</p>
+              </div>
+            </div>
+            <div class="gallery-item">
+              <img
+                src="https://picsum.photos/seed/3d2/400/300.jpg"
+                alt="Product visualization"
+              />
+              <div class="gallery-item-content">
+                <h4>Smart Watch Launch</h4>
+                <p>Product visualization</p>
+              </div>
+            </div>
+            <div class="gallery-item">
+              <img
+                src="https://picsum.photos/seed/3d3/400/300.jpg"
+                alt="POP display"
+              />
+              <div class="gallery-item-content">
+                <h4>Retail POP Display</h4>
+                <p>Point of purchase design</p>
+              </div>
+            </div>
+            <div class="gallery-item">
+              <img
+                src="https://picsum.photos/seed/3d4/400/300.jpg"
+                alt="Architectural viz"
+              />
+              <div class="gallery-item-content">
+                <h4>Urban Development</h4>
+                <p>Architectural visualization</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Dark Group -->
+      <div class="dark-group">
+        <!-- Commissions -->
+        <section id="commissions" class="dark-section">
+          <div class="container">
+            <div class="kicker">COMMISSIONS</div>
+            <h2>One simple package.</h2>
+            <p class="lede">
+              Get custom artwork tailored to your vision with transparent
+              pricing and professional service.
+            </p>
+
+            <div class="badges">
+              <span class="badge">Flat rate & milestones</span>
+              <span class="badge">Commercial usage included</span>
+              <span class="badge">Source files on delivery</span>
+              <span class="badge">2–3 rounds of revisions</span>
+            </div>
+
+            <form onsubmit="handleCommissionSubmit(event)">
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="name">Name</label>
+                  <input type="text" id="name" class="form-control" required />
+                </div>
+                <div class="form-group">
+                  <label for="email">Email</label>
+                  <input
+                    type="email"
+                    id="email"
+                    class="form-control"
+                    required
+                  />
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="commission-type">Commission Type</label>
+                  <select id="commission-type" class="form-control" required>
+                    <option value="">Select type...</option>
+                    <option value="illustration">Illustration</option>
+                    <option value="graphic-design">Graphic Design</option>
+                    <option value="3d-design">3D Design</option>
+                    <option value="other">Other</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="budget">Budget Range</label>
+                  <select id="budget" class="form-control" required>
+                    <option value="">Select range...</option>
+                    <option value="500-1000">$500 - $1,000</option>
+                    <option value="1000-2500">$1,000 - $2,500</option>
+                    <option value="2500-5000">$2,500 - $5,000</option>
+                    <option value="5000+">$5,000+</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="details">Project Details</label>
+                <textarea
+                  id="details"
+                  class="form-control"
+                  rows="4"
+                  required
+                ></textarea>
+              </div>
+              <button type="submit" class="btn btn-primary">
+                Submit Request
+              </button>
+            </form>
+
+            <div
+              id="instant-estimate"
+              class="estimate-card"
+              role="status"
+              aria-live="polite"
+            >
+              <h3>Instant estimate</h3>
+              <div id="estimate-body">
+                Describe your project above to see a live price & timeline.
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Tutoring -->
+        <section id="tutoring" class="dark-section">
+          <div class="container">
+            <div class="kicker">TUTORING</div>
+            <h2>Art Tutoring</h2>
+            <p class="lede">
+              Learn directly from industry professionals with personalized
+              instruction tailored to your goals.
+            </p>
+
+            <div class="tutoring-grid">
+              <div class="tutoring-card">
+                <h3>What's Included</h3>
+                <ul>
+                  <li>Personalized curriculum</li>
+                  <li>Homework feedback</li>
+                  <li>Portfolio reviews</li>
+                  <li>Reference pack & brush set</li>
+                  <li>Optional recordings</li>
+                </ul>
+              </div>
+              <div class="tutoring-card">
+                <h3>Request Session Times</h3>
+                <form onsubmit="handleTutoringSubmit(event)">
+                  <div class="form-group">
+                    <label for="tutoring-email">Email</label>
+                    <input
+                      type="email"
+                      id="tutoring-email"
+                      class="form-control"
+                      required
+                    />
+                  </div>
+                  <div class="form-group">
+                    <label for="skill-level">Skill Level</label>
+                    <select id="skill-level" class="form-control" required>
+                      <option value="">Select level...</option>
+                      <option value="beginner">Beginner</option>
+                      <option value="intermediate">Intermediate</option>
+                      <option value="advanced">Advanced</option>
+                    </select>
+                  </div>
+                  <button type="submit" class="btn btn-primary">
+                    Request Times
+                  </button>
+                </form>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Shop -->
+        <section id="shop" class="dark-section">
+          <div class="container">
+            <div class="kicker">SHOP</div>
+            <h2>Digital Resources</h2>
+            <p class="lede">
+              Professional tools and assets to enhance your creative workflow.
+            </p>
+
+            <div class="products">
+              <div class="product">
+                <img
+                  src="https://picsum.photos/seed/product1/200/120.jpg"
+                  alt="Retro Print Pack A"
+                />
+                <h4>Retro Print Pack A</h4>
+                <p class="price">$29</p>
+              </div>
+              <div class="product">
+                <img
+                  src="https://picsum.photos/seed/product2/200/120.jpg"
+                  alt="Retro Print Pack B"
+                />
+                <h4>Retro Print Pack B</h4>
+                <p class="price">$29</p>
+              </div>
+              <div class="product">
+                <img
+                  src="https://picsum.photos/seed/product3/200/120.jpg"
+                  alt="Brush & Textures Pack"
+                />
+                <h4>Brush & Textures Pack</h4>
+                <p class="price">$19</p>
+              </div>
+              <div class="product">
+                <img
+                  src="https://picsum.photos/seed/product4/200/120.jpg"
+                  alt="Color Palette Collection"
+                />
+                <h4>Color Palette Collection</h4>
+                <p class="price">$15</p>
+              </div>
+              <div class="product">
+                <img
+                  src="https://picsum.photos/seed/product5/200/120.jpg"
+                  alt="3D Model Bundle"
+                />
+                <h4>3D Model Bundle</h4>
+                <p class="price">$49</p>
+              </div>
+            </div>
+
+            <div
+              style="margin-top: var(--section-gap-desktop); max-width: 500px;"
+            >
+              <p style="margin-bottom: 1rem;">
+                Get notified about new releases and exclusive deals:
+              </p>
+              <form
+                onsubmit="handleNotifySubmit(event)"
+                style="display: flex; gap: 1rem;"
+              >
+                <input
+                  type="email"
+                  placeholder="Your email"
+                  class="form-control"
+                  required
+                  style="flex: 1;"
+                />
+                <button type="submit" class="btn btn-primary">Notify me</button>
+              </form>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- About -->
+      <section id="about">
+        <div class="container">
+          <div class="about-hero">
+            <div class="about-panel">
+              <h2>ABOUT NOSTALGIA REDRAWN</h2>
+            </div>
+            <div class="about-portrait">
+              <img
+                src="https://picsum.photos/seed/portrait/600/400.jpg"
+                alt="Studio portrait"
+              />
+            </div>
+          </div>
+
+          <div class="about-content">
+            <p class="lede">
+              Founded in 2020, Nostalgia ReDrawn is a creative studio dedicated
+              to transforming memories and ideas into compelling visual
+              narratives. We believe in the power of art to evoke emotion, tell
+              stories, and create lasting impressions.
+            </p>
+
+            <p>
+              Our work spans multiple disciplines—from intimate portrait
+              illustrations that capture the essence of a subject, to bold brand
+              identities that stand the test of time, to immersive 3D
+              experiences that bring concepts to life. Each project is
+              approached with a cinematic eye, combining technical excellence
+              with emotional depth.
+            </p>
+
+            <p>
+              Whether you're looking to commission a piece of art, enhance your
+              skills through personalized tutoring, or equip your creative
+              toolkit with professional resources, we're here to help bring your
+              vision to life with the quality and attention it deserves.
+            </p>
+
+            <p class="about-name">MYRON BAKER • FOUNDER & CREATIVE DIRECTOR</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Contact -->
+      <section id="contact">
+        <div class="container">
+          <div class="kicker">CONTACT</div>
+          <h2>Let's Create Together</h2>
+          <p class="lede" style="margin: 0 auto var(--section-gap-desktop);">
+            Have a project in mind? We'd love to hear about it.
+          </p>
+
+          <div class="contact-card">
+            <form onsubmit="handleContactSubmit(event)">
+              <div class="form-group">
+                <label for="contact-name">Name</label>
+                <input
+                  type="text"
+                  id="contact-name"
+                  class="form-control"
+                  required
+                />
+              </div>
+              <div class="form-group">
+                <label for="contact-email">Email</label>
+                <input
+                  type="email"
+                  id="contact-email"
+                  class="form-control"
+                  required
+                />
+              </div>
+              <div class="form-group">
+                <label for="message">Message</label>
+                <textarea
+                  id="message"
+                  class="form-control"
+                  rows="5"
+                  required
+                ></textarea>
+              </div>
+              <button type="submit" class="btn btn-primary">
+                Send Message
+              </button>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- Footer -->
+      <footer>
+        <div class="container">
+          <p>
+            &copy; <span id="year"></span> Nostalgia ReDrawn. All rights
+            reserved.
+          </p>
+        </div>
+      </footer>
+    </main>
+
+    <script>
+      // Set current year
+      document.getElementById('year').textContent = new Date().getFullYear();
+
+      // Mobile menu toggle
+      function toggleMenu(){ document.getElementById('sidebar').classList.toggle('open'); }
+
+      // Smooth scroll to section
+      function scrollToSection(id){
+        const el = document.getElementById(id);
+        if(el) el.scrollIntoView({behavior:'smooth'});
+      }
+
+      // Close mobile menu when clicking a link
+      document.querySelectorAll('.sidebar a').forEach(a=>{
+        a.addEventListener('click',()=>{
+          if(window.innerWidth <= 1024){ document.getElementById('sidebar').classList.remove('open'); }
+        });
+      });
+
+      // Add keyboard nav support
+      document.addEventListener('keydown',e=>{
+        if(e.key==='Escape' && window.innerWidth<=1024){ document.getElementById('sidebar').classList.remove('open'); }
+      });
+
+      // ===== Hero image card: shrink-in-place on scroll (no upward slide) =====
+      (function heroShrinkInPlace(){
+        const section = document.getElementById('home');
+        const card = document.querySelector('[data-hero-card]');
+        if(!section || !card) return;
+
+        const SHRINK_MAX = parseFloat(getComputedStyle(document.documentElement)
+          .getPropertyValue('--hero-shrink-max')) || 0.12;
+
+        let ticking = false;
+
+        function update(){
+          // Progress through the hero section: 0 at top, 1 after passing the section
+          const rect = section.getBoundingClientRect();
+          const total = Math.max(rect.height, window.innerHeight || 1);
+          const pastTop = Math.max(0, -rect.top);
+          const progress = Math.min(1, pastTop / total);
+
+          // Scale down the card up to SHRINK_MAX; keep it pinned to the top via transform-origin
+          const scale = 1 - (progress * SHRINK_MAX);
+          card.style.transform = `scale(${scale}) translateZ(0)`;
+
+          ticking = false;
+        }
+
+        function onScroll(){
+          if(!ticking){
+            requestAnimationFrame(update);
+            ticking = true;
+          }
+        }
+
+        window.addEventListener('scroll', onScroll, {passive:true});
+        window.addEventListener('resize', onScroll);
+        update();
+      })();
+
+      // ===== Reveal animations =====
+      const observerOptions={threshold:0.1,rootMargin:'0px 0px -50px 0px'};
+      const observer=new IntersectionObserver(entries=>{
+        entries.forEach(entry=>{
+          if(entry.isIntersecting){
+            entry.target.style.opacity='1';
+            entry.target.style.transform='translateY(0)';
+          }
+        });
+      },observerOptions);
+      document.querySelectorAll('section:not(.dark-section)').forEach(section=>{
+        section.style.opacity='0';section.style.transform='translateY(20px)';
+        section.style.transition='opacity .6s ease, transform .6s ease';
+        observer.observe(section);
+      });
+
+      // ===== Forms (demo handlers) =====
+      function handleCommissionSubmit(e){ e.preventDefault(); alert("Thank you for your commission request! We'll get back to you within 24 hours."); e.target.reset(); }
+      function handleTutoringSubmit(e){ e.preventDefault(); alert("Thank you! We'll send available session times to your email shortly."); e.target.reset(); }
+      function handleNotifySubmit(e){ e.preventDefault(); alert("You're now on our notification list! We'll email you about new releases."); e.target.reset(); }
+      function handleContactSubmit(e){ e.preventDefault(); alert("Message sent! We'll respond within 48 hours."); e.target.reset(); }
+
+      // ===== Instant pricing (rule-based) =====
+      function estimateFromDetails(type, details){
+        const base = { 'illustration': 900, 'graphic-design': 1500, '3d-design': 2500, 'other': 1200 }[type || 'other'];
+        let price = base; const notes = [];
+        const add = (pct, why) => { price *= (1 + pct); notes.push(why); };
+        const d = (details || '').toLowerCase();
+
+        if (/(realistic|photoreal|render)/.test(d)) add(.25, 'High realism');
+        if (/(full body|multiple characters|group|scene)/.test(d)) add(.35, 'Complex subject');
+        if (/(background|environment|scene)/.test(d)) add(.20, 'Detailed background/environment');
+        if (/(logo|brand|identity)/.test(d)) add(.20, 'Brand/strategy work');
+        if (/(packaging|print|poster|layout|magazine)/.test(d)) add(.15, 'Print / layout deliverables');
+        if (/(animation|motion)/.test(d)) add(.30, 'Motion/animation');
+        if (/(rush|urgent|48|72|weekend)/.test(d)) add(.35, 'Rush turnaround');
+
+        const low  = Math.round((price * 0.9) / 50) * 50;
+        const high = Math.round((price * 1.2) / 50) * 50;
+        const baseDays = type==='3d-design' ? 14 : (type==='graphic-design' ? 10 : 7);
+        const complexityDays = notes.length > 2 ? 3 : (notes.length ? 1 : 0);
+        return { low, high, days: baseDays + complexityDays, notes };
+      }
+
+      (function wireEstimate(){
+        const typeEl = document.getElementById('commission-type');
+        const detailsEl = document.getElementById('details');
+        const bodyEl = document.getElementById('estimate-body');
+        if(!typeEl || !detailsEl || !bodyEl) return;
+        const update = () => {
+          const est = estimateFromDetails(typeEl.value || 'other', detailsEl.value || '');
+          if(!(detailsEl.value || '').trim()){
+            bodyEl.innerHTML = 'Type some project details to see an instant estimate.';
+            return;
+          }
+          bodyEl.innerHTML =
+            `<p><strong>$${est.low}–$${est.high}</strong> • Est. ${est.days}–${est.days+2} days</p>` +
+            (est.notes.length ? `<ul class="estimate-list">${est.notes.map(n=>`<li>${n}</li>`).join('')}</ul>` : '') +
+            `<small>Non-binding estimate. Final quote after a short brief.</small>`;
+        };
+        typeEl.addEventListener('change', update);
+        detailsEl.addEventListener('input', update);
+        update();
+      })();
+    </script>
+  </body>
+</html>
