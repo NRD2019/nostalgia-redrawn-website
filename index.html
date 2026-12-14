@@ -243,6 +243,17 @@
           .product img{width:100%;height:120px;object-fit:cover;border-radius:var(--border-radius);margin-bottom:.75rem}
           .product h4{font-size:.875rem;margin-bottom:.5rem}
           .product .price{color:var(--secondary);font-weight:600}
+          #shop .products{grid-template-columns:repeat(3,minmax(0,1fr));max-width:1000px}
+          #shop .product img{height:220px;object-fit:cover}
+          #shop .product h4{font-size:1rem}
+          .shop-status{color:#7dd3fc;font-weight:600;margin-top:1.5rem}
+          .shop-preview-heading{margin-top:2rem}
+          .shop-preview-note{font-size:.85rem;color:#cbd5e1;line-height:1.5}
+          .shop-disclaimer{font-size:.85rem;color:#cbd5e1;margin-top:1.5rem;max-width:850px}
+          .shop-interest{margin-top:2.5rem}
+          .shop-interest p{margin:.75rem 0 1.25rem;color:#cbd5e1}
+          @media (max-width:760px){#shop .products{grid-template-columns:1fr}}
+
 
           /* About */
           .about-hero{display:grid;grid-template-columns:300px 1fr;gap:var(--section-gap-desktop);margin-bottom:var(--section-gap-desktop)}
@@ -1044,73 +1055,35 @@
         <section id="shop" class="dark-section">
           <div class="container">
             <div class="kicker">SHOP</div>
-            <h2>Digital Resources</h2>
+            <h2>Nostalgia ReDrawn Shop</h2>
             <p class="lede">
-              Professional tools and assets to enhance your creative workflow.
+              Art prints, creative resources, and other releases are being planned.
+              The storefront is not open for purchases yet.
             </p>
-
+            <p class="shop-status">Coming soon — products, pricing, and availability are still being finalized.</p>
+            <h3 class="shop-preview-heading">A preview of the artwork</h3>
             <div class="products">
               <div class="product">
-                <img
-                  src="https://picsum.photos/seed/product1/200/120.jpg"
-                  alt="Retro Print Pack A"
-                />
-                <h4>Retro Print Pack A</h4>
-                <p class="price">$29</p>
+                <img loading="lazy" src="assets/illustrations/Reiju_Vin_Paint_Finv2.jpg" alt="Reiju Vinsmoke character illustration by Nostalgia ReDrawn" />
+                <h4>Reiju Vinsmoke</h4>
+                <p class="shop-preview-note">Portfolio artwork — not currently for sale</p>
               </div>
               <div class="product">
-                <img
-                  src="https://picsum.photos/seed/product2/200/120.jpg"
-                  alt="Retro Print Pack B"
-                />
-                <h4>Retro Print Pack B</h4>
-                <p class="price">$29</p>
+                <img loading="lazy" src="assets/illustrations/AFK-Arena-Nara_UTF.jpg" alt="AFK Arena Nara illustration by Nostalgia ReDrawn" />
+                <h4>AFK Arena — Nara</h4>
+                <p class="shop-preview-note">Portfolio artwork — not currently for sale</p>
               </div>
               <div class="product">
-                <img
-                  src="https://picsum.photos/seed/product3/200/120.jpg"
-                  alt="Brush & Textures Pack"
-                />
-                <h4>Brush & Textures Pack</h4>
-                <p class="price">$19</p>
-              </div>
-              <div class="product">
-                <img
-                  src="https://picsum.photos/seed/product4/200/120.jpg"
-                  alt="Color Palette Collection"
-                />
-                <h4>Color Palette Collection</h4>
-                <p class="price">$15</p>
-              </div>
-              <div class="product">
-                <img
-                  src="https://picsum.photos/seed/product5/200/120.jpg"
-                  alt="3D Model Bundle"
-                />
-                <h4>3D Model Bundle</h4>
-                <p class="price">$49</p>
+                <img loading="lazy" src="assets/illustrations/Juri-Design.jpg" alt="Juri character illustration by Nostalgia ReDrawn" />
+                <h4>Juri</h4>
+                <p class="shop-preview-note">Portfolio artwork — not currently for sale</p>
               </div>
             </div>
-
-            <div
-              style="margin-top: var(--section-gap-desktop); max-width: 500px;"
-            >
-              <p style="margin-bottom: 1rem;">
-                Get notified about new releases and exclusive deals:
-              </p>
-              <form
-                onsubmit="handleNotifySubmit(event)"
-                style="display: flex; gap: 1rem;"
-              >
-                <input
-                  type="email"
-                  placeholder="Your email"
-                  class="form-control"
-                  required
-                  style="flex: 1;"
-                />
-                <button type="submit" class="btn btn-primary">Notify me</button>
-              </form>
+            <p class="shop-disclaimer">These images are examples of the artist's portfolio, not product listings or offers to purchase. Availability of prints or products featuring third-party characters will depend on applicable rights and permissions.</p>
+            <div class="shop-interest">
+              <h3>Interested in future releases?</h3>
+              <p>Email us with the kinds of prints or creative resources you'd like to see. This does not sign you up for an automatic mailing list.</p>
+              <a class="btn btn-primary" href="mailto:nostalgiaredrawn@gmail.com?subject=NRD%20Shop%20Release%20Interest">Email About Future Releases</a>
             </div>
           </div>
         </section>
