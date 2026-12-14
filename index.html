@@ -399,6 +399,51 @@
           @media (max-width:1200px){.products{grid-template-columns:repeat(3,1fr)}}
           @media (max-width:768px){.products{grid-template-columns:1fr}}
 
+          /* Mobile usability polish — override desktop spacing only on small screens */
+          @media (max-width:1024px){
+            .menu-toggle{top:12px;left:12px;min-width:44px;min-height:44px;display:flex;align-items:center;justify-content:center;box-shadow:0 3px 14px rgba(0,0,0,.14)}
+            .sidebar{width:min(300px,88vw);padding:72px 24px 24px;box-shadow:8px 0 24px rgba(0,0,0,.12)}
+            .nav-main a,.nav-sub a{min-height:44px;display:flex;align-items:center}
+            .nav-sub li{margin-bottom:.2rem}
+            .lede{margin-bottom:2rem}
+            .gallery{gap:20px;margin-top:2rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+            .badges{margin-bottom:2rem}
+            .tutoring-grid{gap:20px;margin-top:2rem}
+            .tutoring-card{padding:28px}
+            .contact-card{padding:32px}
+            footer{padding:48px 0}
+            .about-name{margin-top:32px}
+            .hero-image{height:min(60vh,520px)}
+            .art-lightbox{padding:12px}
+          }
+          @media (max-width:600px){
+            h1{font-size:clamp(2.7rem,11vw,4rem);overflow-wrap:break-word}
+            h2{font-size:clamp(2rem,9vw,3.2rem);margin-bottom:24px}
+            section,.dark-section{padding:48px 0}
+            #character-transformations{padding:48px 0}
+            .hero{min-height:auto;padding-top:84px}
+            .hero-image{height:44vh;min-height:250px}
+            .hero-ctas,.hero-ctas .btn{width:100%}
+            .hero-ctas .btn{text-align:center}
+            .gallery{grid-template-columns:1fr;gap:16px;margin-top:24px}
+            .gallery-item img{height:auto;max-height:360px;aspect-ratio:4/3;object-fit:cover;display:block}
+            .tutoring-card,.contact-card{padding:20px}
+            .form-row{gap:12px}
+            .form-control{max-width:100%;min-width:0}
+            .contact-actions{flex-direction:column}
+            .contact-actions .btn{width:100%;text-align:center}
+            #shop .shop-apparel-details{padding:20px}
+            #shop .shop-colorways{gap:5px}
+            #shop .shop-colorway{padding:3px}
+            #shop .shop-colorway span{font-size:.72rem}
+            #shop .shop-apparel-main img{height:310px}
+            .art-lightbox{width:98vw;max-width:98vw;max-height:96dvh;padding:8px}
+            .art-lightbox img{max-height:68dvh}
+            .art-lightbox-actions{gap:8px}
+            .art-lightbox-actions button{min-height:44px}
+            .transformation-video-grid{grid-template-columns:1fr}
+          }
+
           /* Reduced motion */
           @media (prefers-reduced-motion:reduce){
             *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
@@ -407,7 +452,7 @@
   </head>
   <body>
     <!-- Mobile Menu Toggle -->
-    <button class="menu-toggle" onclick="toggleMenu()" aria-label="Toggle menu">
+    <button class="menu-toggle" type="button" onclick="toggleMenu()" aria-label="Open navigation menu" aria-controls="sidebar" aria-expanded="false">
       <svg
         width="24"
         height="24"
@@ -1567,7 +1612,17 @@
       document.getElementById('year').textContent = new Date().getFullYear();
 
       // Mobile menu toggle
-      function toggleMenu(){ document.getElementById('sidebar').classList.toggle('open'); }
+      function setMobileMenu(open){
+        const sidebar=document.getElementById('sidebar');
+        const button=document.querySelector('.menu-toggle');
+        sidebar.classList.toggle('open',open);
+        button.setAttribute('aria-expanded',String(open));
+        button.setAttribute('aria-label',open?'Close navigation menu':'Open navigation menu');
+      }
+      function toggleMenu(){
+        const sidebar=document.getElementById('sidebar');
+        setMobileMenu(!sidebar.classList.contains('open'));
+      }
 
       // Smooth scroll to section
       function scrollToSection(id){
@@ -1578,13 +1633,15 @@
       // Close mobile menu when clicking a link
       document.querySelectorAll('.sidebar a').forEach(a=>{
         a.addEventListener('click',()=>{
-          if(window.innerWidth <= 1024){ document.getElementById('sidebar').classList.remove('open'); }
+          if(window.innerWidth <= 1024){ setMobileMenu(false); }
         });
       });
 
       // Add keyboard nav support
       document.addEventListener('keydown',e=>{
-        if(e.key==='Escape' && window.innerWidth<=1024){ document.getElementById('sidebar').classList.remove('open'); }
+        if(e.key==='Escape' && window.innerWidth<=1024){
+          setMobileMenu(false);
+        }
       });
 
       // ===== Hero image card: shrink-in-place on scroll (no upward slide) =====
