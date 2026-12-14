@@ -155,6 +155,14 @@
           .art-lightbox-actions a{color:#7dd3fc}
           .art-lightbox-actions button{background:#374151;color:#fff;border:1px solid #6b7280;padding:8px 14px;border-radius:6px;cursor:pointer}
           .gallery-hint{font-size:.875rem;color:#6b7280;margin-top:1rem}
+          .art-lightbox-image-area{position:relative;display:flex;align-items:center;justify-content:center;min-height:200px}
+          .art-lightbox-image-area img{max-width:100%;max-height:72vh;width:auto;height:auto;object-fit:contain}
+          .art-lightbox-nav{position:absolute;top:50%;transform:translateY(-50%);z-index:2;display:grid;place-items:center;width:46px;height:54px;border:1px solid #94a3b8;border-radius:10px;background:rgba(17,24,39,.85);color:#fff;font-size:2rem;cursor:pointer}
+          .art-lightbox-nav:hover,.art-lightbox-nav:focus-visible{background:#374151}
+          .art-lightbox-prev{left:6px}
+          .art-lightbox-next{right:6px}
+          .art-lightbox-caption{color:#e5e7eb;text-align:center;margin-top:8px;font-size:.95rem}
+          @media (max-width:600px){.art-lightbox{padding:10px}.art-lightbox-nav{width:38px;height:48px;font-size:1.5rem}.art-lightbox-image-area img{max-height:65vh}}
 
           /* Dark group */
           .dark-group{position:relative;isolation:isolate;margin:0}
@@ -424,46 +432,111 @@
             semi-realistic portraits.
           </p>
 
-          <p class="gallery-hint">Double-click an illustration to enlarge it. On mobile, tap the artwork.</p>
+          <p class="gallery-hint">Double-click an illustration to enlarge it, then use the arrows to browse. On mobile, tap an artwork and swipe or use the arrows.</p>
           <div class="gallery">
             <div class="gallery-item">
-              <img
-                src="assets/illustrations/DBZ-Adult_Pan_Ad2.jpg"
-                alt="Dragon Ball Z adult Pan character illustration"
-              />
+              <img loading="lazy" src="assets/illustrations/DBZ-Adult_Pan_Ad2.jpg" alt="Adult Pan — Dragon Ball Z artwork" />
               <div class="gallery-item-content">
                 <h4>Adult Pan — Dragon Ball Z</h4>
-                <p>Character reinterpretation and fan art</p>
+                <p>Character reinterpretation</p>
               </div>
             </div>
             <div class="gallery-item">
-              <img
-                src="assets/illustrations/Grandma_Seiko.png"
-                alt="Grandma Seiko character illustration"
-              />
+              <img loading="lazy" src="assets/illustrations/Grandma_Seiko.png" alt="Grandma Seiko artwork" />
               <div class="gallery-item-content">
                 <h4>Grandma Seiko</h4>
                 <p>Character illustration</p>
               </div>
             </div>
             <div class="gallery-item">
-              <img
-                src="assets/illustrations/Luke_Concept2.jpg"
-                alt="Luke concept artwork"
-              />
+              <img loading="lazy" src="assets/illustrations/Luke_Concept2.jpg" alt="Luke — Concept Art artwork" />
               <div class="gallery-item-content">
                 <h4>Luke — Concept Art</h4>
-                <p>Character concept development</p>
+                <p>Character concept</p>
               </div>
             </div>
             <div class="gallery-item">
-              <img
-                src="assets/illustrations/TohkaFIN.jpg"
-                alt="Tohka character illustration"
-              />
+              <img loading="lazy" src="assets/illustrations/TohkaFIN.jpg" alt="Tohka artwork" />
               <div class="gallery-item-content">
-                <h4>Tohka — Character Art</h4>
-                <p>Finished character illustration</p>
+                <h4>Tohka</h4>
+                <p>Character illustration</p>
+              </div>
+            </div>
+            <div class="gallery-item">
+              <img loading="lazy" src="assets/illustrations/AFK-Arena-Nara_UTF.jpg" alt="AFK Arena — Nara artwork" />
+              <div class="gallery-item-content">
+                <h4>AFK Arena — Nara</h4>
+                <p>Character illustration</p>
+              </div>
+            </div>
+            <div class="gallery-item">
+              <img loading="lazy" src="assets/illustrations/AFK-Journey-Art-Website.jpg" alt="AFK Journey artwork" />
+              <div class="gallery-item-content">
+                <h4>AFK Journey</h4>
+                <p>Illustration</p>
+              </div>
+            </div>
+            <div class="gallery-item">
+              <img loading="lazy" src="assets/illustrations/Baiken_paintprep.png" alt="Baiken artwork" />
+              <div class="gallery-item-content">
+                <h4>Baiken</h4>
+                <p>Character illustration</p>
+              </div>
+            </div>
+            <div class="gallery-item">
+              <img loading="lazy" src="assets/illustrations/Comparison-Sheet-Group-2.jpg" alt="Character Comparison — Group 2 artwork" />
+              <div class="gallery-item-content">
+                <h4>Character Comparison — Group 2</h4>
+                <p>Character comparison</p>
+              </div>
+            </div>
+            <div class="gallery-item">
+              <img loading="lazy" src="assets/illustrations/Comparison-Sheet-Main-Group.jpg" alt="Character Comparison — Main Group artwork" />
+              <div class="gallery-item-content">
+                <h4>Character Comparison — Main Group</h4>
+                <p>Character comparison</p>
+              </div>
+            </div>
+            <div class="gallery-item">
+              <img loading="lazy" src="assets/illustrations/Juri-Design.jpg" alt="Juri artwork" />
+              <div class="gallery-item-content">
+                <h4>Juri</h4>
+                <p>Character design</p>
+              </div>
+            </div>
+            <div class="gallery-item">
+              <img loading="lazy" src="assets/illustrations/Mace_A1.jpg" alt="Mace artwork" />
+              <div class="gallery-item-content">
+                <h4>Mace</h4>
+                <p>Character illustration</p>
+              </div>
+            </div>
+            <div class="gallery-item">
+              <img loading="lazy" src="assets/illustrations/Reiju_Vin_Paint_Finv2.jpg" alt="Reiju Vinsmoke artwork" />
+              <div class="gallery-item-content">
+                <h4>Reiju Vinsmoke</h4>
+                <p>Character illustration</p>
+              </div>
+            </div>
+            <div class="gallery-item">
+              <img loading="lazy" src="assets/illustrations/Storm.jpg" alt="Storm artwork" />
+              <div class="gallery-item-content">
+                <h4>Storm</h4>
+                <p>Character illustration</p>
+              </div>
+            </div>
+            <div class="gallery-item">
+              <img loading="lazy" src="assets/illustrations/Vienna_Fin.jpg" alt="Vienna artwork" />
+              <div class="gallery-item-content">
+                <h4>Vienna</h4>
+                <p>Character illustration</p>
+              </div>
+            </div>
+            <div class="gallery-item">
+              <img loading="lazy" src="assets/illustrations/Yoruichi_2.jpg" alt="Yoruichi artwork" />
+              <div class="gallery-item-content">
+                <h4>Yoruichi</h4>
+                <p>Character illustration</p>
               </div>
             </div>
           </div>
@@ -893,8 +966,13 @@
       </footer>
     </main>
 
-    <dialog id="art-lightbox" class="art-lightbox" aria-label="Enlarged illustration">
-      <img id="art-lightbox-image" alt="" />
+    <dialog id="art-lightbox" class="art-lightbox" aria-label="Illustration gallery viewer">
+      <div class="art-lightbox-image-area">
+        <button type="button" id="art-lightbox-prev" class="art-lightbox-nav art-lightbox-prev" aria-label="Previous illustration">&#8249;</button>
+        <img id="art-lightbox-image" alt="" />
+        <button type="button" id="art-lightbox-next" class="art-lightbox-nav art-lightbox-next" aria-label="Next illustration">&#8250;</button>
+      </div>
+      <p id="art-lightbox-caption" class="art-lightbox-caption" aria-live="polite"></p>
       <div class="art-lightbox-actions">
         <a id="art-lightbox-original" href="#" target="_blank" rel="noopener noreferrer">Open original full-resolution image</a>
         <button type="button" id="art-lightbox-close">Close</button>
@@ -902,36 +980,67 @@
     </dialog>
 
     <script>
-      // Illustration gallery: double-click (or tap on touchscreens) to enlarge.
+      // Illustration gallery: full-size viewer with previous/next navigation.
       (function setupIllustrationViewer(){
         const dialog = document.getElementById('art-lightbox');
         const preview = document.getElementById('art-lightbox-image');
         const original = document.getElementById('art-lightbox-original');
+        const caption = document.getElementById('art-lightbox-caption');
         const closeButton = document.getElementById('art-lightbox-close');
-        if (!dialog || !dialog.showModal) return;
-        const openArtwork = (img) => {
-          preview.src = img.currentSrc || img.src;
+        const previousButton = document.getElementById('art-lightbox-prev');
+        const nextButton = document.getElementById('art-lightbox-next');
+        const images = Array.from(document.querySelectorAll('#illustration .gallery-item img'));
+        if (!dialog || !dialog.showModal || !images.length) return;
+        let currentIndex = 0;
+        let touchStartX = null;
+        const showArtwork = (index) => {
+          currentIndex = (index + images.length) % images.length;
+          const img = images[currentIndex];
+          preview.src = img.getAttribute('src');
           preview.alt = img.alt || 'Illustration';
-          original.href = img.src;
-          dialog.showModal();
+          original.href = img.getAttribute('src');
+          const title = img.closest('.gallery-item').querySelector('h4');
+          caption.textContent = (title ? title.textContent : preview.alt) + ' — ' + (currentIndex + 1) + ' of ' + images.length;
         };
-        document.querySelectorAll('#illustration .gallery-item img').forEach(img => {
+        const openArtwork = (index) => {
+          showArtwork(index);
+          if (!dialog.open) dialog.showModal();
+          closeButton.focus();
+        };
+        images.forEach((img, index) => {
           img.tabIndex = 0;
-          img.setAttribute('role','button');
-          img.setAttribute('aria-label','Enlarge ' + (img.alt || 'illustration'));
-          img.addEventListener('dblclick', () => openArtwork(img));
+          img.setAttribute('role', 'button');
+          img.setAttribute('aria-label', 'Enlarge ' + (img.alt || 'illustration'));
+          img.addEventListener('dblclick', () => openArtwork(index));
           img.addEventListener('click', () => {
-            if (window.matchMedia('(hover: none)').matches) openArtwork(img);
+            if (window.matchMedia('(hover: none)').matches) openArtwork(index);
           });
-          img.addEventListener('keydown', e => {
-            if (e.key === 'Enter' || e.key === ' ') {
-              e.preventDefault();
-              openArtwork(img);
+          img.addEventListener('keydown', event => {
+            if (event.key === 'Enter' || event.key === ' ') {
+              event.preventDefault();
+              openArtwork(index);
             }
           });
         });
+        previousButton.addEventListener('click', () => showArtwork(currentIndex - 1));
+        nextButton.addEventListener('click', () => showArtwork(currentIndex + 1));
         closeButton.addEventListener('click', () => dialog.close());
-        dialog.addEventListener('click', e => { if (e.target === dialog) dialog.close(); });
+        dialog.addEventListener('click', event => {
+          if (event.target === dialog) dialog.close();
+        });
+        dialog.addEventListener('keydown', event => {
+          if (event.key === 'ArrowLeft') { event.preventDefault(); showArtwork(currentIndex - 1); }
+          if (event.key === 'ArrowRight') { event.preventDefault(); showArtwork(currentIndex + 1); }
+        });
+        preview.addEventListener('touchstart', event => {
+          touchStartX = event.changedTouches[0].screenX;
+        }, {passive:true});
+        preview.addEventListener('touchend', event => {
+          if (touchStartX === null) return;
+          const delta = event.changedTouches[0].screenX - touchStartX;
+          if (Math.abs(delta) > 50) showArtwork(currentIndex + (delta < 0 ? 1 : -1));
+          touchStartX = null;
+        }, {passive:true});
       })();
 
       // Set current year
