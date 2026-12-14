@@ -978,8 +978,8 @@
             <div class="kicker">TUTORING</div>
             <h2>Art Tutoring</h2>
             <p class="lede">
-              Learn directly from industry professionals with personalized
-              instruction tailored to your goals.
+              Learn with personalized one-on-one art guidance tailored to your
+              current skills, creative interests, and portfolio goals.
             </p>
 
             <div class="tutoring-grid">
@@ -1014,9 +1014,25 @@
                       <option value="advanced">Advanced</option>
                     </select>
                   </div>
+                  <div class="form-group">
+                    <label for="tutoring-goals">What would you like to learn?</label>
+                    <textarea id="tutoring-goals" class="form-control" rows="3" placeholder="Tell me about your goals, preferred topics, or questions..." required></textarea>
+                  </div>
+                  <div class="form-group">
+                    <label for="tutoring-availability">Your availability (optional)</label>
+                    <textarea id="tutoring-availability" class="form-control" rows="2" placeholder="Preferred days, times, and your time zone"></textarea>
+                  </div>
                   <button type="submit" class="btn btn-primary">
-                    Request Times
+                    Prepare Tutoring Request
                   </button>
+                  <p class="form-note">Prepare a message to nostalgiaredrawn@gmail.com. You will send it from your own email app.</p>
+                  <div id="tutoring-draft" class="commission-draft" hidden>
+                    <label for="tutoring-draft-text">Your tutoring request</label>
+                    <textarea id="tutoring-draft-text" class="form-control" rows="9" readonly></textarea>
+                    <a id="email-tutoring-draft" href="mailto:nostalgiaredrawn@gmail.com" class="btn btn-primary">Open Email to Send</a>
+                    <button type="button" id="copy-tutoring-draft" class="btn btn-ghost">Copy Request</button>
+                    <p id="tutoring-draft-feedback" role="status"></p>
+                  </div>
                 </form>
               </div>
             </div>
@@ -1394,7 +1410,36 @@
         document.getElementById('commission-draft-feedback').textContent='Click Open Email to Send, then press Send in your email app. Nothing has been sent yet.';
         draft.scrollIntoView({behavior:'smooth',block:'nearest'});
       }
-      function handleTutoringSubmit(e){ e.preventDefault(); alert("Thank you! We'll send available session times to your email shortly."); e.target.reset(); }
+      function handleTutoringSubmit(e){
+        e.preventDefault();
+        const form=e.target;
+        const email=form.querySelector('#tutoring-email').value.trim();
+        const level=form.querySelector('#skill-level');
+        const goals=form.querySelector('#tutoring-goals').value.trim();
+        const availability=form.querySelector('#tutoring-availability').value.trim();
+        const draft=document.getElementById('tutoring-draft');
+        const text=document.getElementById('tutoring-draft-text');
+        if(!draft||!text) return;
+        text.value=[
+          'Nostalgia ReDrawn — Art Tutoring Request',
+          '',
+          'Student email: '+email,
+          'Skill level: '+level.options[level.selectedIndex].text,
+          '',
+          'Learning goals:',
+          goals,
+          '',
+          'Preferred availability:',
+          availability || 'Flexible / to be discussed',
+          '',
+          'Please let me know your available session times and next steps.'
+        ].join('\n');
+        const link=document.getElementById('email-tutoring-draft');
+        link.href='mailto:nostalgiaredrawn@gmail.com?subject='+encodeURIComponent('NRD Art Tutoring Request')+'&body='+encodeURIComponent(text.value);
+        draft.hidden=false;
+        document.getElementById('tutoring-draft-feedback').textContent='Your message is ready. Nothing has been sent yet.';
+        draft.scrollIntoView({behavior:'smooth',block:'nearest'});
+      }
       function handleNotifySubmit(e){ e.preventDefault(); alert("You're now on our notification list! We'll email you about new releases."); e.target.reset(); }
       function handleContactSubmit(e){ e.preventDefault(); alert("Message sent! We'll respond within 48 hours."); e.target.reset(); }
 
@@ -1412,6 +1457,23 @@
         } catch(e) {
           input.focus();input.select();
           feedback.textContent='Please copy the selected inquiry text manually.';
+        }
+      });
+
+      document.getElementById('copy-tutoring-draft')?.addEventListener('click',async()=>{
+        const input=document.getElementById('tutoring-draft-text');
+        const feedback=document.getElementById('tutoring-draft-feedback');
+        try {
+          if(navigator.clipboard && window.isSecureContext) {
+            await navigator.clipboard.writeText(input.value);
+          } else {
+            input.focus();input.select();
+            if(!document.execCommand('copy')) throw new Error('Copy failed');
+          }
+          feedback.textContent='Copied! Paste your request into an email to nostalgiaredrawn@gmail.com.';
+        } catch(e) {
+          input.focus();input.select();
+          feedback.textContent='Please copy the selected text manually.';
         }
       });
 
