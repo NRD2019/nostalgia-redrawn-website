@@ -233,27 +233,50 @@
           .tutoring-card li{padding:.5rem 0;position:relative;padding-left:1.5rem}
           .tutoring-card li::before{content:'✓';position:absolute;left:0;color:var(--secondary)}
 
-          /* Shop */
-          .products{display:grid;grid-template-columns:repeat(5,1fr);gap:24px;margin-top:var(--section-gap-desktop)}
-          .product{
-            background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:var(--border-radius);
-            padding:1rem;text-align:center;transition:var(--transition)
+          /* Shop: editorial product showcase (no checkout) */
+          #shop .shop-status{display:inline-flex;gap:.5rem;align-items:center;margin-top:1.5rem;padding:.55rem .95rem;color:#7dd3fc;background:rgba(56,189,248,.1);border:1px solid rgba(125,211,252,.27);border-radius:999px;font-size:.9rem;font-weight:700}
+          #shop .shop-status-detail{color:#cbd5e1;font-weight:400}
+          #shop .shop-category{margin-top:3.5rem}
+          #shop .shop-category-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:1.5rem;margin-bottom:1.25rem}
+          #shop .shop-category-heading h3{font-size:clamp(1.75rem,3vw,2.5rem);margin:.35rem 0}
+          #shop .shop-category-heading p{color:#cbd5e1;margin:0;max-width:55ch}
+          #shop .shop-eyebrow{font-size:.72rem;font-weight:700;letter-spacing:.15em;color:#7dd3fc}
+          #shop .shop-item-status{display:inline-block;white-space:nowrap;border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:.35rem .75rem;color:#e5e7eb;font-size:.7rem;letter-spacing:.12em}
+          #shop .shop-apparel-feature{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:0;background:#171e2b;border:1px solid rgba(255,255,255,.12);border-radius:var(--border-radius);overflow:hidden}
+          #shop .shop-apparel-main{background:#202a37;min-width:0;display:flex;align-items:center;justify-content:center}
+          #shop .shop-apparel-main img{display:block;width:100%;height:min(650px,65vw);min-height:370px;object-fit:contain}
+          #shop .shop-apparel-details{padding:clamp(1.2rem,3vw,2.5rem);display:flex;flex-direction:column;justify-content:center}
+          #shop .shop-apparel-details h4{font-size:clamp(1.45rem,2.4vw,2rem);margin-bottom:.75rem}
+          #shop .shop-description{color:#cbd5e1;line-height:1.65}
+          #shop .shop-choice-label{margin-top:1.75rem;margin-bottom:.75rem;font-weight:600}
+          #shop .shop-colorways{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.5rem}
+          #shop .shop-colorway{min-width:0;padding:.3rem;background:#263142;color:#e5e7eb;border:2px solid transparent;border-radius:8px;cursor:pointer;font:inherit}
+          #shop .shop-colorway[aria-pressed="true"],#shop .shop-colorway:focus-visible{border-color:#38bdf8;outline:none}
+          #shop .shop-colorway img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:4px}
+          #shop .shop-colorway span{display:block;font-size:.78rem;padding:.35rem 0;text-align:center}
+          #shop .shop-preview-note{color:#9ca3af;font-size:.85rem;margin-top:1.5rem}
+          #shop .shop-collectibles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.5rem}
+          #shop .shop-collectible{border:1px solid rgba(255,255,255,.12);border-radius:var(--border-radius);overflow:hidden;background:#171e2b;min-width:0}
+          #shop .shop-collectible-photo{height:360px;background:#222936;overflow:hidden;display:flex;justify-content:center;align-items:center}
+          #shop .shop-collectible-photo img{width:100%;height:100%;object-fit:contain;display:block}
+          #shop .shop-collectible-content{padding:1.35rem}
+          #shop .shop-collectible-content h4{font-size:1.4rem;margin:.5rem 0}
+          #shop .shop-collectible-content p{color:#cbd5e1;margin-bottom:1rem;line-height:1.6}
+          #shop .shop-disclaimer{font-size:.82rem;color:#a5b4c4;margin-top:2.5rem;max-width:90ch;line-height:1.6}
+          #shop .shop-interest{margin-top:2.5rem;padding:1.5rem;background:rgba(255,255,255,.045);border-radius:var(--border-radius)}
+          #shop .shop-interest p{margin:.75rem 0 1.25rem;color:#cbd5e1}
+          @media(max-width:900px){
+            #shop .shop-apparel-feature{grid-template-columns:1fr}
+            #shop .shop-apparel-main img{height:440px;min-height:0}
           }
-          .product:hover{background:rgba(255,255,255,.1);transform:translateY(-2px)}
-          .product img{width:100%;height:120px;object-fit:cover;border-radius:var(--border-radius);margin-bottom:.75rem}
-          .product h4{font-size:.875rem;margin-bottom:.5rem}
-          .product .price{color:var(--secondary);font-weight:600}
-          #shop .products{grid-template-columns:repeat(3,minmax(0,1fr));max-width:1000px}
-          #shop .product img{height:220px;object-fit:cover}
-          #shop .product h4{font-size:1rem}
-          .shop-status{color:#7dd3fc;font-weight:600;margin-top:1.5rem}
-          .shop-preview-heading{margin-top:2rem}
-          .shop-preview-note{font-size:.85rem;color:#cbd5e1;line-height:1.5}
-          .shop-disclaimer{font-size:.85rem;color:#cbd5e1;margin-top:1.5rem;max-width:850px}
-          .shop-interest{margin-top:2.5rem}
-          .shop-interest p{margin:.75rem 0 1.25rem;color:#cbd5e1}
-          @media (max-width:760px){#shop .products{grid-template-columns:1fr}}
-
+          @media(max-width:640px){
+            #shop .shop-collectibles{grid-template-columns:1fr}
+            #shop .shop-collectible-photo{height:300px}
+            #shop .shop-apparel-main img{height:340px}
+            #shop .shop-status{display:flex;flex-wrap:wrap;border-radius:12px}
+            #shop .shop-category{margin-top:2.5rem}
+            #shop .shop-category-heading{align-items:flex-start;flex-direction:column}
+          }
 
           /* About */
           .about-hero{display:grid;grid-template-columns:minmax(220px,260px) minmax(0,480px);gap:32px;align-items:stretch;justify-content:center;margin-bottom:48px}
@@ -1070,34 +1093,88 @@
           <div class="container">
             <div class="kicker">SHOP</div>
             <h2>Nostalgia ReDrawn Shop</h2>
-            <p class="lede">
-              Art prints, creative resources, and other releases are being planned.
-              The storefront is not open for purchases yet.
-            </p>
-            <p class="shop-status">Coming soon — products, pricing, and availability are still being finalized.</p>
-            <h3 class="shop-preview-heading">A preview of the artwork</h3>
-            <div class="products">
-              <div class="product">
-                <img loading="lazy" src="assets/illustrations/Reiju_Vin_Paint_Finv2.jpg" alt="Reiju Vinsmoke character illustration by Nostalgia ReDrawn" />
-                <h4>Reiju Vinsmoke</h4>
-                <p class="shop-preview-note">Portfolio artwork — not currently for sale</p>
+            <p class="lede">A look at artwork beyond the screen: illustrated apparel, art prints, and collectible accessories.</p>
+            <p class="shop-status"><span aria-hidden="true">✦</span> Coming Soon <span class="shop-status-detail">— preview collection, not currently available to purchase</span></p>
+
+            <div class="shop-category">
+              <div class="shop-category-heading">
+                <div>
+                  <span class="shop-eyebrow">01 / WEARABLE ART</span>
+                  <h3>Apparel</h3>
+                  <p>Character-inspired artwork brought to life on statement hoodies.</p>
+                </div>
+                <span class="shop-item-status">PREVIEW</span>
               </div>
-              <div class="product">
-                <img loading="lazy" src="assets/illustrations/AFK-Arena-Nara_UTF.jpg" alt="AFK Arena Nara illustration by Nostalgia ReDrawn" />
-                <h4>AFK Arena — Nara</h4>
-                <p class="shop-preview-note">Portfolio artwork — not currently for sale</p>
-              </div>
-              <div class="product">
-                <img loading="lazy" src="assets/illustrations/Juri-Design.jpg" alt="Juri character illustration by Nostalgia ReDrawn" />
-                <h4>Juri</h4>
-                <p class="shop-preview-note">Portfolio artwork — not currently for sale</p>
+              <div class="shop-apparel-feature">
+                <div class="shop-apparel-main">
+                  <img id="shop-hoodie-feature" loading="lazy" src="assets/shop/juri-hoodie-blue.webp" alt="Blue illustrated Juri hoodie displayed on a mannequin" />
+                </div>
+                <div class="shop-apparel-details">
+                  <h4>Juri Art Hoodie</h4>
+                  <p class="shop-description">Full-print character artwork across the front, sleeves, and hood. Explore the four photographed color variations below.</p>
+                  <p class="shop-choice-label">Select a color to preview:</p>
+                  <div class="shop-colorways" role="group" aria-label="Hoodie color previews">
+                    <button type="button" class="shop-colorway" data-shop-image="assets/shop/juri-hoodie-blue.webp" data-shop-alt="Blue illustrated Juri hoodie displayed on a mannequin" aria-label="Preview blue hoodie" aria-pressed="true">
+                      <img loading="lazy" src="assets/shop/juri-hoodie-blue.webp" alt="" />
+                      <span>Blue</span>
+                    </button>
+                    <button type="button" class="shop-colorway" data-shop-image="assets/shop/juri-hoodie-olive.webp" data-shop-alt="Olive illustrated Juri hoodie displayed on a mannequin" aria-label="Preview olive hoodie" aria-pressed="false">
+                      <img loading="lazy" src="assets/shop/juri-hoodie-olive.webp" alt="" />
+                      <span>Olive</span>
+                    </button>
+                    <button type="button" class="shop-colorway" data-shop-image="assets/shop/juri-hoodie-pink.jpg" data-shop-alt="Pink illustrated Juri hoodie displayed on a mannequin" aria-label="Preview pink hoodie" aria-pressed="false">
+                      <img loading="lazy" src="assets/shop/juri-hoodie-pink.jpg" alt="" />
+                      <span>Pink</span>
+                    </button>
+                    <button type="button" class="shop-colorway" data-shop-image="assets/shop/juri-hoodie-teal.webp" data-shop-alt="Teal illustrated Juri hoodie displayed on a mannequin" aria-label="Preview teal hoodie" aria-pressed="false">
+                      <img loading="lazy" src="assets/shop/juri-hoodie-teal.webp" alt="" />
+                      <span>Teal</span>
+                    </button>
+                  </div>
+                  <p class="shop-preview-note">Concept showcase • Pricing and availability to be announced</p>
+                </div>
               </div>
             </div>
-            <p class="shop-disclaimer">These images are examples of the artist's portfolio, not product listings or offers to purchase. Availability of prints or products featuring third-party characters will depend on applicable rights and permissions.</p>
+
+            <div class="shop-category">
+              <div class="shop-category-heading">
+                <div>
+                  <span class="shop-eyebrow">02 / FOR YOUR SPACE &amp; COLLECTION</span>
+                  <h3>Prints &amp; Collectibles</h3>
+                  <p>Art for your walls and small illustrated pieces for everyday use.</p>
+                </div>
+              </div>
+              <div class="shop-collectibles">
+                <article class="shop-collectible">
+                  <div class="shop-collectible-photo">
+                    <img loading="lazy" src="assets/shop/juri-art-poster.webp" alt="Framed pink Juri character art poster displayed on a white wall" />
+                  </div>
+                  <div class="shop-collectible-content">
+                    <span class="shop-eyebrow">ART PRINTS &amp; POSTERS</span>
+                    <h4>Juri Art Poster</h4>
+                    <p>Framed wall-art presentation showcasing an illustrated character design.</p>
+                    <span class="shop-item-status">COMING SOON</span>
+                  </div>
+                </article>
+                <article class="shop-collectible">
+                  <div class="shop-collectible-photo">
+                    <img loading="lazy" src="assets/shop/bookmarks-stickers.jpg" alt="Nostalgia ReDrawn illustrated bookmarks and round character stickers arranged on a tabletop" />
+                  </div>
+                  <div class="shop-collectible-content">
+                    <span class="shop-eyebrow">BOOKMARKS &amp; STICKERS</span>
+                    <h4>Illustrated Mini Collectibles</h4>
+                    <p>Printed character bookmarks and sticker designs from the Nostalgia ReDrawn collection.</p>
+                    <span class="shop-item-status">COMING SOON</span>
+                  </div>
+                </article>
+              </div>
+            </div>
+
+            <p class="shop-disclaimer">This is a gallery of merchandise examples, not a live storefront. No prices, inventory, checkout, or order placement are active. Commercial releases involving third-party characters are subject to applicable rights and permissions.</p>
             <div class="shop-interest">
               <h3>Interested in future releases?</h3>
-              <p>Email us with the kinds of prints or creative resources you'd like to see. This does not sign you up for an automatic mailing list.</p>
-              <a class="btn btn-primary" href="mailto:nostalgiaredrawn@gmail.com?subject=NRD%20Shop%20Release%20Interest">Email About Future Releases</a>
+              <p>Let me know which items you'd be interested in. This opens your email app; it does not add you to a mailing list.</p>
+              <a class="btn btn-primary" href="mailto:nostalgiaredrawn@gmail.com?subject=NRD%20Shop%20Release%20Interest">Ask About Future Releases</a>
             </div>
           </div>
         </section>
@@ -1519,6 +1596,20 @@
           feedback.textContent='Please copy the selected message text manually.';
         }
       });
+
+      // Apparel photo previews: show the selected color variation.
+      (function setupShopColorways(){
+        const feature=document.getElementById('shop-hoodie-feature');
+        const options=Array.from(document.querySelectorAll('#shop .shop-colorway'));
+        if(!feature||!options.length) return;
+        options.forEach(option=>{
+          option.addEventListener('click',()=>{
+            feature.src=option.dataset.shopImage;
+            feature.alt=option.dataset.shopAlt;
+            options.forEach(button=>button.setAttribute('aria-pressed',String(button===option)));
+          });
+        });
+      })();
 
       // ===== Instant pricing (rule-based) =====
       function estimateFromDetails(type, details){
