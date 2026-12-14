@@ -948,10 +948,11 @@
               <button type="submit" class="btn btn-primary">
                 Prepare Inquiry Draft
               </button>
-              <p class="form-note">This creates a copyable draft. It does not send your request automatically.</p>
+              <p class="form-note">Prepare your inquiry, then open your email app to send it to nostalgiaredrawn@gmail.com. It is not sent until you press Send in your email app.</p>
               <div id="commission-draft" class="commission-draft" hidden aria-live="polite">
                 <label for="commission-draft-text">Your inquiry draft</label>
                 <textarea id="commission-draft-text" class="form-control" rows="9" readonly></textarea>
+                <a id="email-commission-draft" class="btn btn-primary" href="mailto:nostalgiaredrawn@gmail.com">Open Email to Send</a>
                 <button type="button" id="copy-commission-draft" class="btn btn-ghost">Copy Inquiry</button>
                 <p id="commission-draft-feedback" role="status"></p>
               </div>
@@ -1384,8 +1385,13 @@
           '',
           'Please let me know about availability, pricing, and next steps.'
         ].join('\n');
+        const mailLink=document.getElementById('email-commission-draft');
+        if(mailLink){
+          const subject='NRD Commission Inquiry — '+type.options[type.selectedIndex].text;
+          mailLink.href='mailto:nostalgiaredrawn@gmail.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(draftText.value);
+        }
         draft.hidden=false;
-        document.getElementById('commission-draft-feedback').textContent='Review and copy your inquiry. Nothing has been sent.';
+        document.getElementById('commission-draft-feedback').textContent='Click Open Email to Send, then press Send in your email app. Nothing has been sent yet.';
         draft.scrollIntoView({behavior:'smooth',block:'nearest'});
       }
       function handleTutoringSubmit(e){ e.preventDefault(); alert("Thank you! We'll send available session times to your email shortly."); e.target.reset(); }
