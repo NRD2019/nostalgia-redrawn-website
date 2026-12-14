@@ -155,6 +155,11 @@
           .art-lightbox-actions a{color:#7dd3fc}
           .art-lightbox-actions button{background:#374151;color:#fff;border:1px solid #6b7280;padding:8px 14px;border-radius:6px;cursor:pointer}
           .gallery-hint{font-size:.875rem;color:#6b7280;margin-top:1rem}
+          .form-note{font-size:.875rem;color:#cbd5e1;margin-top:.8rem}
+          .commission-draft{margin-top:1.5rem;padding:1rem;border:1px solid #64748b;border-radius:var(--border-radius)}
+          .commission-draft label{display:block;margin-bottom:.5rem}
+          .commission-draft textarea{width:100%;margin-bottom:.75rem}
+          .commission-draft #commission-draft-feedback{margin-top:.7rem;font-size:.875rem}
           .project-documents{margin-top:2.5rem;padding:1.5rem;border-radius:var(--border-radius);background:#fff;box-shadow:0 4px 20px rgba(0,0,0,.06)}
           .project-documents h3{font-size:1.25rem;margin-bottom:.5rem}
           .three-d-project-group{margin-top:2.5rem}
@@ -880,10 +885,10 @@
         <section id="commissions" class="dark-section">
           <div class="container">
             <div class="kicker">COMMISSIONS</div>
-            <h2>One simple package.</h2>
+            <h2>Custom Creative Commissions</h2>
             <p class="lede">
-              Get custom artwork tailored to your vision with transparent
-              pricing and professional service.
+              Tell me about your project, explore a preliminary estimate, and prepare
+              a detailed inquiry for your commission.
             </p>
 
             <div class="badges">
@@ -941,8 +946,15 @@
                 ></textarea>
               </div>
               <button type="submit" class="btn btn-primary">
-                Submit Request
+                Prepare Inquiry Draft
               </button>
+              <p class="form-note">This creates a copyable draft. It does not send your request automatically.</p>
+              <div id="commission-draft" class="commission-draft" hidden aria-live="polite">
+                <label for="commission-draft-text">Your inquiry draft</label>
+                <textarea id="commission-draft-text" class="form-control" rows="9" readonly></textarea>
+                <button type="button" id="copy-commission-draft" class="btn btn-ghost">Copy Inquiry</button>
+                <p id="commission-draft-feedback" role="status"></p>
+              </div>
             </form>
 
             <div
@@ -1348,10 +1360,54 @@
       });
 
       // ===== Forms (demo handlers) =====
-      function handleCommissionSubmit(e){ e.preventDefault(); alert("Thank you for your commission request! We'll get back to you within 24 hours."); e.target.reset(); }
+      function handleCommissionSubmit(e){
+        e.preventDefault();
+        const form=e.target;
+        const type=form.querySelector('#commission-type');
+        const budget=form.querySelector('#budget');
+        const name=form.querySelector('#name');
+        const email=form.querySelector('#email');
+        const details=form.querySelector('#details');
+        const draft=document.getElementById('commission-draft');
+        const draftText=document.getElementById('commission-draft-text');
+        if(!draft||!draftText) return;
+        draftText.value=[
+          'Nostalgia ReDrawn — Commission Inquiry',
+          '',
+          'Name: '+name.value.trim(),
+          'Email: '+email.value.trim(),
+          'Service: '+type.options[type.selectedIndex].text,
+          'Budget: '+budget.options[budget.selectedIndex].text,
+          '',
+          'Project details:',
+          details.value.trim(),
+          '',
+          'Please let me know about availability, pricing, and next steps.'
+        ].join('\n');
+        draft.hidden=false;
+        document.getElementById('commission-draft-feedback').textContent='Review and copy your inquiry. Nothing has been sent.';
+        draft.scrollIntoView({behavior:'smooth',block:'nearest'});
+      }
       function handleTutoringSubmit(e){ e.preventDefault(); alert("Thank you! We'll send available session times to your email shortly."); e.target.reset(); }
       function handleNotifySubmit(e){ e.preventDefault(); alert("You're now on our notification list! We'll email you about new releases."); e.target.reset(); }
       function handleContactSubmit(e){ e.preventDefault(); alert("Message sent! We'll respond within 48 hours."); e.target.reset(); }
+
+      document.getElementById('copy-commission-draft')?.addEventListener('click',async()=>{
+        const input=document.getElementById('commission-draft-text');
+        const feedback=document.getElementById('commission-draft-feedback');
+        try {
+          if(navigator.clipboard && window.isSecureContext) {
+            await navigator.clipboard.writeText(input.value);
+          } else {
+            input.focus();input.select();
+            if(!document.execCommand('copy')) throw new Error('Copy failed');
+          }
+          feedback.textContent='Copied! Paste the draft into your email or messaging app.';
+        } catch(e) {
+          input.focus();input.select();
+          feedback.textContent='Please copy the selected inquiry text manually.';
+        }
+      });
 
       // ===== Instant pricing (rule-based) =====
       function estimateFromDetails(type, details){
