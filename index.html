@@ -271,6 +271,15 @@
 
           /* Contact + Footer */
           .contact-card{background:#fff;border-radius:var(--border-radius);padding:var(--section-gap-desktop);box-shadow:0 4px 20px rgba(0,0,0,.08);max-width:600px;margin:0 auto}
+          .contact-note{color:#6b7280;font-size:.875rem;line-height:1.5;margin-top:1rem}
+          .contact-direct{margin-top:1.5rem;border-top:1px solid #e5e7eb;padding-top:1.25rem;color:#4b5563;font-size:.95rem;overflow-wrap:anywhere}
+          .contact-direct a{color:#0369a1;text-decoration:underline;text-underline-offset:3px}
+          .contact-draft{margin-top:1.5rem;border:1px solid #d1d5db;border-radius:var(--border-radius);padding:1rem}
+          .contact-draft label{display:block;margin-bottom:.5rem;font-weight:600}
+          .contact-draft textarea{margin-bottom:.75rem;color:#111827}
+          .contact-actions{display:flex;flex-wrap:wrap;gap:.75rem}
+          .contact-actions .btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+          .contact-draft #contact-draft-feedback{color:#4b5563;font-size:.875rem;margin-top:.75rem}
           footer{padding:var(--section-gap-desktop) 0;text-align:center;color:#6b7280;font-size:.875rem}
 
           /* Instant estimate card */
@@ -1149,7 +1158,7 @@
           <div class="kicker">CONTACT</div>
           <h2>Let's Create Together</h2>
           <p class="lede" style="margin: 0 auto var(--section-gap-desktop);">
-            Have a project in mind? We'd love to hear about it.
+            Have a question, collaboration idea, or project in mind? Get in touch with Nostalgia ReDrawn.
           </p>
 
           <div class="contact-card">
@@ -1182,9 +1191,20 @@
                 ></textarea>
               </div>
               <button type="submit" class="btn btn-primary">
-                Send Message
+                Prepare Message
               </button>
+              <p class="contact-note">Your message will be prepared for email. You will need to press Send in your email application.</p>
+              <div id="contact-draft" class="contact-draft" hidden>
+                <label for="contact-draft-text">Your message draft</label>
+                <textarea id="contact-draft-text" class="form-control" rows="8" readonly></textarea>
+                <div class="contact-actions">
+                  <a id="email-contact-draft" class="btn btn-primary" href="mailto:nostalgiaredrawn@gmail.com">Open Email to Send</a>
+                  <button type="button" id="copy-contact-draft" class="btn btn-ghost">Copy Message</button>
+                </div>
+                <p id="contact-draft-feedback" role="status"></p>
+              </div>
             </form>
+            <p class="contact-direct">Prefer to email directly? <a href="mailto:nostalgiaredrawn@gmail.com">nostalgiaredrawn@gmail.com</a></p>
           </div>
         </div>
       </section>
@@ -1425,7 +1445,29 @@
         draft.scrollIntoView({behavior:'smooth',block:'nearest'});
       }
       function handleNotifySubmit(e){ e.preventDefault(); alert("You're now on our notification list! We'll email you about new releases."); e.target.reset(); }
-      function handleContactSubmit(e){ e.preventDefault(); alert("Message sent! We'll respond within 48 hours."); e.target.reset(); }
+      function handleContactSubmit(e){
+        e.preventDefault();
+        const name=document.getElementById('contact-name').value.trim();
+        const email=document.getElementById('contact-email').value.trim();
+        const message=document.getElementById('message').value.trim();
+        const draft=document.getElementById('contact-draft');
+        const draftText=document.getElementById('contact-draft-text');
+        const feedback=document.getElementById('contact-draft-feedback');
+        const link=document.getElementById('email-contact-draft');
+        draftText.value=[
+          'Nostalgia ReDrawn — Contact Message',
+          '',
+          'Name: '+name,
+          'Reply-to email: '+email,
+          '',
+          'Message:',
+          message
+        ].join('\n');
+        link.href='mailto:nostalgiaredrawn@gmail.com?subject='+encodeURIComponent('NRD Website Message — '+name)+'&body='+encodeURIComponent(draftText.value);
+        draft.hidden=false;
+        feedback.textContent='Your email draft is ready. Nothing has been sent yet.';
+        draft.scrollIntoView({behavior:'smooth',block:'nearest'});
+      }
 
       document.getElementById('copy-commission-draft')?.addEventListener('click',async()=>{
         const input=document.getElementById('commission-draft-text');
@@ -1458,6 +1500,23 @@
         } catch(e) {
           input.focus();input.select();
           feedback.textContent='Please copy the selected text manually.';
+        }
+      });
+
+      document.getElementById('copy-contact-draft')?.addEventListener('click',async()=>{
+        const input=document.getElementById('contact-draft-text');
+        const feedback=document.getElementById('contact-draft-feedback');
+        try {
+          if(navigator.clipboard && window.isSecureContext){
+            await navigator.clipboard.writeText(input.value);
+          } else {
+            input.focus();input.select();
+            if(!document.execCommand('copy')) throw new Error('Copy failed');
+          }
+          feedback.textContent='Copied! Paste your message into an email to nostalgiaredrawn@gmail.com.';
+        } catch(e) {
+          input.focus();input.select();
+          feedback.textContent='Please copy the selected message text manually.';
         }
       });
 
