@@ -250,6 +250,7 @@
           #shop .shop-description{color:#cbd5e1;line-height:1.65}
           #shop .shop-choice-label{margin-top:1.75rem;margin-bottom:.75rem;font-weight:600}
           #shop .shop-colorways{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.5rem}
+          #shop .shop-apparel-additional{margin-top:1.5rem}
           #shop .shop-colorway{min-width:0;padding:.3rem;background:#263142;color:#e5e7eb;border:2px solid transparent;border-radius:8px;cursor:pointer;font:inherit}
           #shop .shop-colorway[aria-pressed="true"],#shop .shop-colorway:focus-visible{border-color:#38bdf8;outline:none}
           #shop .shop-colorway img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:4px}
@@ -1134,6 +1135,24 @@
                   <p class="shop-preview-note">Concept showcase • Pricing and availability to be announced</p>
                 </div>
               </div>
+              <div class="shop-apparel-feature shop-apparel-additional">
+                <div class="shop-apparel-main">
+                  <img id="shop-lieara-feature" loading="lazy" src="assets/shop/lieara-hoodie-navy.webp" alt="AI-generated Lieara hoodie concept mockup in navy" />
+                </div>
+                <div class="shop-apparel-details">
+                  <span class="shop-eyebrow">CHARACTER REINTERPRETATION / APPAREL STUDY</span>
+                  <h4>Lieara — Hoodie Concept</h4>
+                  <p class="shop-description">A speculative hoodie design using my illustration of Lieara, a character originally created by a Reddit community member. These are digital mockups, not manufactured merchandise.</p>
+                  <p class="shop-choice-label">Select a color concept:</p>
+                  <div class="shop-colorways" role="group" aria-label="Lieara hoodie color mockups">
+                    <button type="button" class="shop-colorway" data-shop-image="assets/shop/lieara-hoodie-navy.webp" data-shop-alt="AI-generated Lieara hoodie concept mockup in navy" aria-label="Preview Lieara navy hoodie concept" aria-pressed="true"><img loading="lazy" src="assets/shop/lieara-hoodie-navy.webp" alt="" /><span>Navy</span></button>
+                    <button type="button" class="shop-colorway" data-shop-image="assets/shop/lieara-hoodie-purple.webp" data-shop-alt="AI-generated Lieara hoodie concept mockup in purple" aria-label="Preview Lieara purple hoodie concept" aria-pressed="false"><img loading="lazy" src="assets/shop/lieara-hoodie-purple.webp" alt="" /><span>Purple</span></button>
+                    <button type="button" class="shop-colorway" data-shop-image="assets/shop/lieara-hoodie-rose.webp" data-shop-alt="AI-generated Lieara hoodie concept mockup in rose" aria-label="Preview Lieara rose hoodie concept" aria-pressed="false"><img loading="lazy" src="assets/shop/lieara-hoodie-rose.webp" alt="" /><span>Rose</span></button>
+                    <button type="button" class="shop-colorway" data-shop-image="assets/shop/lieara-hoodie-teal.webp" data-shop-alt="AI-generated Lieara hoodie concept mockup in teal" aria-label="Preview Lieara teal hoodie concept" aria-pressed="false"><img loading="lazy" src="assets/shop/lieara-hoodie-teal.webp" alt="" /><span>Teal</span></button>
+                  </div>
+                  <p class="shop-preview-note">Digital design exploration only. Not available to purchase; character-owner permission would be required for a commercial release.</p>
+                </div>
+              </div>
             </div>
 
             <div class="shop-category">
@@ -1597,16 +1616,18 @@
         }
       });
 
-      // Apparel photo previews: show the selected color variation.
+      // Apparel previews: keep each hoodie design's color controls independent.
       (function setupShopColorways(){
-        const feature=document.getElementById('shop-hoodie-feature');
-        const options=Array.from(document.querySelectorAll('#shop .shop-colorway'));
-        if(!feature||!options.length) return;
-        options.forEach(option=>{
-          option.addEventListener('click',()=>{
-            feature.src=option.dataset.shopImage;
-            feature.alt=option.dataset.shopAlt;
-            options.forEach(button=>button.setAttribute('aria-pressed',String(button===option)));
+        document.querySelectorAll('#shop .shop-apparel-feature').forEach(card=>{
+          const feature=card.querySelector('.shop-apparel-main img');
+          const options=Array.from(card.querySelectorAll('.shop-colorway'));
+          if(!feature||!options.length) return;
+          options.forEach(option=>{
+            option.addEventListener('click',()=>{
+              feature.src=option.dataset.shopImage;
+              feature.alt=option.dataset.shopAlt;
+              options.forEach(button=>button.setAttribute('aria-pressed',String(button===option)));
+            });
           });
         });
       })();
