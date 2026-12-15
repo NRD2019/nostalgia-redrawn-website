@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://nrd2019.github.io/nostalgia-redrawn-website/sitemap.xml
