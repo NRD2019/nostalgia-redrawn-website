@@ -494,6 +494,20 @@
             .transformation-video-grid{grid-template-columns:1fr}
           }
 
+          /* Compact mobile section rhythm; keep long portfolios visible. */
+          @media (max-width:600px){
+            section,.dark-section,#character-transformations{padding-top:28px;padding-bottom:28px}
+            #home.hero{padding-top:84px;padding-bottom:28px}
+            #work{padding-top:24px}
+            .gallery{gap:14px;margin-top:20px}
+            .transformation-videos{margin-top:28px}
+            .transformation-video-note{margin-top:12px}
+            .transformation-video-grid{gap:14px}
+            #graphic-design,#3d-design{scroll-margin-top:16px}
+            .lede{margin-bottom:20px}
+            .gallery-hint{margin-top:12px}
+          }
+
           /* Reduced motion */
           @media (prefers-reduced-motion:reduce){
             *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
@@ -1786,20 +1800,27 @@
       })();
 
       // ===== Reveal animations =====
-      const observerOptions={threshold:0.1,rootMargin:'0px 0px -50px 0px'};
-      const observer=new IntersectionObserver(entries=>{
-        entries.forEach(entry=>{
-          if(entry.isIntersecting){
-            entry.target.style.opacity='1';
-            entry.target.style.transform='translateY(0)';
-          }
+      // Large single-column galleries can be taller than 10 mobile screens.
+      // A 10% visibility threshold can never be reached for such sections,
+      // leaving their entire content permanently transparent on mobile.
+      // Keep mobile content visible; desktop uses a minimal visibility threshold.
+      if (window.innerWidth > 1024 && !window.matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
+        const observer=new IntersectionObserver(entries=>{
+          entries.forEach(entry=>{
+            if(entry.isIntersecting){
+              entry.target.style.opacity='1';
+              entry.target.style.transform='translateY(0)';
+              observer.unobserve(entry.target);
+            }
+          });
+        },{threshold:0,rootMargin:'0px 0px 80px 0px'});
+        document.querySelectorAll('section:not(.dark-section)').forEach(section=>{
+          section.style.opacity='0';
+          section.style.transform='translateY(20px)';
+          section.style.transition='opacity .6s ease, transform .6s ease';
+          observer.observe(section);
         });
-      },observerOptions);
-      document.querySelectorAll('section:not(.dark-section)').forEach(section=>{
-        section.style.opacity='0';section.style.transform='translateY(20px)';
-        section.style.transition='opacity .6s ease, transform .6s ease';
-        observer.observe(section);
-      });
+      }
 
       // ===== Forms (demo handlers) =====
       function handleCommissionSubmit(e){
