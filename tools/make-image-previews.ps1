@@ -49,7 +49,7 @@ foreach ($path in $paths) {
     $height = [Math]::Max(1, [int][Math]::Round($image.Height * $scale))
     $isPng = [IO.Path]::GetExtension($source).ToLowerInvariant() -eq '.png'
     $format = if ($isPng) { [System.Drawing.Imaging.PixelFormat]::Format32bppArgb } else { [System.Drawing.Imaging.PixelFormat]::Format24bppRgb }
-    $bitmap = New-Object System.Drawing.Bitmap($width, $height, $format)
+    $bitmap = [System.Drawing.Bitmap]::new($width, $height, $format)
     $graphics = [System.Drawing.Graphics]::FromImage($bitmap)
     $graphics.InterpolationMode = [System.Drawing.Drawing2D.InterpolationMode]::HighQualityBicubic
     $graphics.SmoothingMode = [System.Drawing.Drawing2D.SmoothingMode]::HighQuality
@@ -62,8 +62,8 @@ foreach ($path in $paths) {
     if ($isPng) {
       $bitmap.Save($target, [System.Drawing.Imaging.ImageFormat]::Png)
     } else {
-      $params = New-Object System.Drawing.Imaging.EncoderParameters(1)
-      $params.Param[0] = New-Object System.Drawing.Imaging.EncoderParameter([System.Drawing.Imaging.Encoder]::Quality, $jpgQuality)
+      $params = [System.Drawing.Imaging.EncoderParameters]::new(1)
+      $params.Param[0] = [System.Drawing.Imaging.EncoderParameter]::new([System.Drawing.Imaging.Encoder]::Quality, $jpgQuality)
       $bitmap.Save($target, $jpegCodec, $params)
     }
     $count++
