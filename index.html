@@ -1573,7 +1573,7 @@
     </dialog>
 
     <script>
-      // Shared original-resolution gallery viewer, scoped to the opened category.
+      // Shared artwork viewer: centralized controls, keyboard handling, and mobile swipe.
       (function setupPortfolioViewer(){
         const dialog = document.getElementById('art-lightbox');
         const preview = document.getElementById('art-lightbox-image');
@@ -1582,11 +1582,13 @@
         const closeButton = document.getElementById('art-lightbox-close');
         const previousButton = document.getElementById('art-lightbox-prev');
         const nextButton = document.getElementById('art-lightbox-next');
-        if (!dialog || !dialog.showModal) return;
+        if (!dialog || !preview || !original || !caption || !closeButton || !previousButton || !nextButton) return;
+
         let images = [];
         let currentIndex = 0;
         let touchStartX = null;
-        const showArtwork = (index) => {
+
+        function showArtwork(index){
           if (!images.length) return;
           currentIndex = (index + images.length) % images.length;
           const img = images[currentIndex];
@@ -1594,21 +1596,38 @@
           preview.src = src;
           preview.alt = img.alt || 'Portfolio artwork';
           original.href = src;
-          const title = img.closest('.gallery-item').querySelector('h4');
-          caption.textContent = (title ? title.textContent : preview.alt) + ' — ' + (currentIndex + 1) + ' of ' + images.length;
-        };
-        const openArtwork = (galleryImages, index) => {
+          const item = img.closest('.gallery-item');
+          const title = item ? item.querySelector('h4') : null;
+          caption.textContent = (title ? title.textContent : preview.alt) +
+            ' — ' + (currentIndex + 1) + ' of ' + images.length;
+        }
+
+        function openArtwork(galleryImages, index){
           images = galleryImages;
           showArtwork(index);
-          if (!dialog.open) dialog.showModal();
+          if (typeof dialog.showModal === 'function' && !dialog.open) {
+            dialog.showModal();
+          } else if (!dialog.open) {
+            dialog.setAttribute('open', '');
+          }
           closeButton.focus();
-        };
+        }
+
+        function closeArtwork(){
+          if (typeof dialog.close === 'function' && dialog.open) dialog.close();
+          else dialog.removeAttribute('open');
+        }
+
+        function moveArtwork(direction){
+          if (dialog.open && images.length) showArtwork(currentIndex + direction);
+        }
+
         ['illustration','graphic-design','3d-design'].forEach(sectionId => {
           const galleryImages = Array.from(document.querySelectorAll('#' + sectionId + ' .gallery-item img'));
           galleryImages.forEach((img,index) => {
             img.tabIndex = 0;
-            img.setAttribute('role','button');
-            img.setAttribute('aria-label','Enlarge ' + (img.alt || 'artwork'));
+            img.setAttribute('role', 'button');
+            img.setAttribute('aria-label', 'Enlarge ' + (img.alt || 'artwork'));
             img.addEventListener('dblclick', () => openArtwork(galleryImages,index));
             img.addEventListener('click', () => {
               if (window.matchMedia('(hover: none)').matches) openArtwork(galleryImages,index);
@@ -1621,23 +1640,47 @@
             });
           });
         });
-        previousButton.addEventListener('click', () => showArtwork(currentIndex - 1));
-        nextButton.addEventListener('click', () => showArtwork(currentIndex + 1));
-        closeButton.addEventListener('click', () => dialog.close());
-        dialog.addEventListener('click', event => {
-          if (event.target === dialog) dialog.close();
-        });
-        dialog.addEventListener('keydown', event => {
-          if (event.key === 'ArrowLeft') { event.preventDefault(); showArtwork(currentIndex - 1); }
-          if (event.key === 'ArrowRight') { event.preventDefault(); showArtwork(currentIndex + 1); }
-        });
+
+        // Capture controls at the document level so they work even if the dialog
+        // changes focus or the click target is a nested element.
+        document.addEventListener('click', event => {
+          if (!dialog.open) return;
+          const target = event.target;
+          if (target.closest('#art-lightbox-prev')) {
+            event.preventDefault();
+            moveArtwork(-1);
+          } else if (target.closest('#art-lightbox-next')) {
+            event.preventDefault();
+            moveArtwork(1);
+          } else if (target.closest('#art-lightbox-close')) {
+            event.preventDefault();
+            closeArtwork();
+          } else if (target === dialog) {
+            closeArtwork();
+          }
+        }, true);
+
+        document.addEventListener('keydown', event => {
+          if (!dialog.open) return;
+          if (event.key === 'ArrowLeft') {
+            event.preventDefault();
+            moveArtwork(-1);
+          } else if (event.key === 'ArrowRight') {
+            event.preventDefault();
+            moveArtwork(1);
+          } else if (event.key === 'Escape') {
+            event.preventDefault();
+            closeArtwork();
+          }
+        }, true);
+
         preview.addEventListener('touchstart', event => {
           touchStartX = event.changedTouches[0].screenX;
         }, {passive:true});
         preview.addEventListener('touchend', event => {
           if (touchStartX === null) return;
           const delta = event.changedTouches[0].screenX - touchStartX;
-          if (Math.abs(delta) > 50) showArtwork(currentIndex + (delta < 0 ? 1 : -1));
+          if (Math.abs(delta) > 50) moveArtwork(delta < 0 ? 1 : -1);
           touchStartX = null;
         }, {passive:true});
       })();
