@@ -1632,7 +1632,7 @@
         }
 
         ['illustration','graphic-design','3d-design'].forEach(sectionId => {
-          const galleryImages = Array.from(document.querySelectorAll('#' + sectionId + ' .gallery-item img'));
+          const galleryImages = Array.from(document.querySelectorAll('[id="' + sectionId + '"] .gallery-item img'));
           galleryImages.forEach((img, selectedIndex) => {
             img.tabIndex = 0;
             img.setAttribute('role', 'button');
