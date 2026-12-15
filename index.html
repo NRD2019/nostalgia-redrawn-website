@@ -156,6 +156,7 @@
           .art-lightbox-actions{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:12px;flex-wrap:wrap}
           .art-lightbox-actions a{color:#7dd3fc}
           .art-lightbox-actions button{background:#374151;color:#fff;border:1px solid #6b7280;padding:8px 14px;border-radius:6px;cursor:pointer}
+          .art-lightbox-close-form{display:inline-flex;margin:0;padding:0}
           .gallery-hint{font-size:.875rem;color:#6b7280;margin-top:1rem}
           .form-note{font-size:.875rem;color:#cbd5e1;margin-top:.8rem}
           .commission-draft{margin-top:1.5rem;padding:1rem;border:1px solid #64748b;border-radius:var(--border-radius)}
@@ -1561,14 +1562,14 @@
 
     <dialog id="art-lightbox" class="art-lightbox" aria-label="Portfolio gallery viewer">
       <div class="art-lightbox-image-area">
-        <button type="button" id="art-lightbox-prev" class="art-lightbox-nav art-lightbox-prev" aria-label="Previous artwork">&#8249;</button>
+        <button type="button" id="art-lightbox-prev" class="art-lightbox-nav art-lightbox-prev" aria-label="Previous artwork" onclick="window.nrdGalleryMove?.(-1)">&#8249;</button>
         <img id="art-lightbox-image" alt="" />
-        <button type="button" id="art-lightbox-next" class="art-lightbox-nav art-lightbox-next" aria-label="Next artwork">&#8250;</button>
+        <button type="button" id="art-lightbox-next" class="art-lightbox-nav art-lightbox-next" aria-label="Next artwork" onclick="window.nrdGalleryMove?.(1)">&#8250;</button>
       </div>
       <p id="art-lightbox-caption" class="art-lightbox-caption" aria-live="polite"></p>
       <div class="art-lightbox-actions">
         <a id="art-lightbox-original" href="#" target="_blank" rel="noopener noreferrer">Open original full-resolution image</a>
-        <button type="button" id="art-lightbox-close">Close</button>
+        <form method="dialog" class="art-lightbox-close-form"><button type="submit" id="art-lightbox-close">Close</button></form>
       </div>
     </dialog>
 
@@ -1641,26 +1642,12 @@
           });
         });
 
-        // Capture controls at the document level so they work even if the dialog
-        // changes focus or the click target is a nested element.
-        document.addEventListener('click', event => {
-          if (!dialog.open) return;
-          const target = event.target;
-          if (target.closest('#art-lightbox-prev')) {
-            event.preventDefault();
-            moveArtwork(-1);
-          } else if (target.closest('#art-lightbox-next')) {
-            event.preventDefault();
-            moveArtwork(1);
-          } else if (target.closest('#art-lightbox-close')) {
-            event.preventDefault();
-            closeArtwork();
-          } else if (target === dialog) {
-            closeArtwork();
-          }
-        }, true);
+        // Explicit actions also support native button onclick attributes.
+        window.nrdGalleryMove = moveArtwork;
+        window.nrdGalleryClose = closeArtwork;
 
-        document.addEventListener('keydown', event => {
+        // Keyboard navigation works regardless of which element holds focus.
+        window.addEventListener('keydown', event => {
           if (!dialog.open) return;
           if (event.key === 'ArrowLeft') {
             event.preventDefault();
@@ -1673,6 +1660,11 @@
             closeArtwork();
           }
         }, true);
+
+        // Clicking the dimmed backdrop closes the viewer.
+        dialog.addEventListener('click', event => {
+          if (event.target === dialog) closeArtwork();
+        });
 
         preview.addEventListener('touchstart', event => {
           touchStartX = event.changedTouches[0].screenX;
