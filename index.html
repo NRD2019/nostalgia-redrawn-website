@@ -321,19 +321,19 @@
           .transformation-video-placeholder p{margin-top:.6rem;max-width:54ch;line-height:1.65;color:#cbd5e1}
           .transformation-video-note{color:#64748b;font-size:.85rem;line-height:1.6;margin-top:.85rem}
           .transformation-channel-link{flex-shrink:0;color:#0369a1;text-decoration:underline;text-underline-offset:4px;font-weight:700}
-          .transformation-video-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-          .transformation-video-card{overflow:hidden;border:1px solid #e2e8f0;border-radius:12px;background:white}
-          .transformation-video-card>img,.transformation-video-placeholder-art{display:block;width:100%;height:190px;object-fit:cover;background:#111827}
-          .transformation-video-embed{position:relative;aspect-ratio:16/9;background:#0f172a}
+          .transformation-video-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;align-items:stretch}
+          .transformation-video-card{min-width:0;overflow:hidden;border:1px solid #e2e8f0;border-radius:12px;background:white;display:flex;flex-direction:column}
+          .transformation-video-card>img,.transformation-video-placeholder-art{display:block;width:100%;aspect-ratio:16/9;height:auto;object-fit:cover;background:#111827}
+          .transformation-video-embed{position:relative;width:100%;aspect-ratio:16/9;background:#0f172a;flex-shrink:0}
           .transformation-video-embed iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-          .transformation-video-card-body a{display:inline-block;margin-top:.8rem;color:#0369a1;font-weight:700;text-underline-offset:3px}
+          .transformation-video-card-body a{display:inline-block;margin-top:auto;padding-top:1rem;color:#0369a1;font-weight:700;text-underline-offset:3px}
           .transformation-video-placeholder-art{display:flex;align-items:center;justify-content:center;gap:8px;color:#e5e7eb;font-weight:900;font-size:1.7rem}
           .transformation-video-placeholder-art span{color:#38bdf8}
-          .transformation-video-card-body{padding:18px}
+          .transformation-video-card-body{padding:20px;flex:1;display:flex;flex-direction:column;align-items:flex-start}
           .transformation-video-card-body h4{font-size:1.05rem;line-height:1.35;margin:.5rem 0}
           .transformation-video-card-body p{color:#64748b;font-size:.9rem;line-height:1.55}
-          @media(max-width:850px){.transformation-video-grid{grid-template-columns:1fr 1fr}}
-          @media(max-width:600px){.transformation-video-grid{grid-template-columns:1fr}}
+          @media(max-width:850px){.transformation-video-grid{grid-template-columns:1fr 1fr;gap:16px}}
+          @media(max-width:600px){.transformation-video-grid{grid-template-columns:1fr;gap:16px}}
           @media(max-width:620px){.transformation-videos-heading{align-items:flex-start;flex-direction:column}.transformation-video-placeholder{flex-direction:column;text-align:center;align-items:center;padding:1.5rem}.transformation-play-symbol{width:62px;height:62px}}
 
           @media (max-width:720px){
@@ -820,12 +820,12 @@
                 <div class="transformation-video-card-body">
                   <span class="transformation-eyebrow">NOSTALGIC REDRAW</span>
                   <h4>Dragon Ball Z Goku — ReDrawn</h4>
-                  <p>A character reinterpretation from my YouTube channel. The direct player will be added when the individual video URL is confirmed.</p>
-                  <a href="https://www.youtube.com/@nostalgia_redrawn8293" target="_blank" rel="noopener noreferrer">Visit the channel ↗</a>
+                  <p>My nostalgic Goku redraw. Open the channel's Goku search to locate the original video while its direct link is being confirmed.</p>
+                  <a href="https://www.youtube.com/@nostalgia_redrawn8293/search?query=Goku" target="_blank" rel="noopener noreferrer">Find the Goku video on YouTube ↗</a>
                 </div>
               </article>
             </div>
-            <p class="transformation-video-note">The Reiju and Vienna videos are embedded directly from my YouTube channel. YouTube playback may depend on browser and embed settings. The Goku video link remains pending. The Lieara project is a separate case study.</p>
+            <p class="transformation-video-note">The Reiju and Vienna videos are embedded directly from my YouTube channel. YouTube playback may depend on browser and embed settings. The Goku video is linked to a channel-specific search until its exact URL is confirmed. The Lieara project is a separate case study.</p>
           </div>
           <p class="transformation-footer">More character transformation studies will be featured here as the collection grows.</p>
         </div>
