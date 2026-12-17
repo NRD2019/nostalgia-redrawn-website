@@ -52,6 +52,19 @@
     .gallery a{background:#e5eaf1;border-radius:12px;overflow:hidden;display:flex;align-items:center;justify-content:center;min-height:140px}
     .gallery img{width:100%;height:auto;display:block}
     .documents{padding-top:12px}.documents a{display:inline-block;color:#0369a1;font-weight:750;margin:0 18px 12px 0;overflow-wrap:anywhere}
+    .experience{padding:86px 0;background:#fff;border-top:1px solid var(--line)}
+    .experience .experience-head{max-width:840px;margin-bottom:30px}
+    .experience .experience-head>p{color:#536273;font-size:1.08rem}
+    .experience-tag{display:inline-flex;align-items:center;font-weight:800;font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;color:#075985;background:#e0f2fe;border-radius:999px;padding:6px 12px;margin-bottom:16px}
+    .footprints{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:30px 0 22px}
+    .footprint{border:1px solid var(--line);background:#f7f9fc;border-radius:16px;padding:24px;min-width:0}
+    .footprint h3{margin-bottom:2px}.footprint p{color:#64748b;font-size:.89rem;margin:0}
+    .footprint svg{display:block;width:100%;height:230px;margin:12px 0 8px}
+    .experience-flow{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:30px 0}
+    .experience-flow article{padding:23px;border:1px solid var(--line);border-radius:13px}
+    .experience-flow p{font-size:.93rem;color:#536273;margin:0}
+    .experience-note{font-size:.88rem;line-height:1.6;color:#536273;border-left:3px solid #0284c7;padding:14px 18px;background:#eff6ff;border-radius:0 8px 8px 0}
+    @media(max-width:760px){.experience{padding:55px 0}.footprints{grid-template-columns:1fr;gap:12px}.footprint{padding:16px}.footprint svg{height:160px}.experience-flow{grid-template-columns:1fr;gap:12px}.experience-flow article{padding:18px}}
     .more{padding:80px 0;background:#17202e;color:white}
     .more p{color:#c4cfda}.more .cards{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
     .more .cards article{border:1px solid #455365;border-radius:14px;overflow:hidden;background:#232e3d}
@@ -76,6 +89,7 @@
     <nav class="wrap nav" aria-label="Page navigation">
       <a class="brand" href="index.html">NRD / 3D DESIGN</a>
       <div class="toplinks">
+        <a href="#experience-stories">Experience story</a>
         <a href="#projects">Projects</a>
         <a href="#approach">Approach</a>
         <a class="back" href="index.html#3d-design">← Back to portfolio</a>
@@ -105,6 +119,47 @@
         <div class="step"><div class="num">01 · UNDERSTAND</div><h3>Define the challenge</h3><p>What is the display meant to communicate? Who will interact with it? What space, brand, and practical constraints matter?</p></div>
         <div class="step"><div class="num">02 · EXPLORE</div><h3>Develop the visual concept</h3><p>Think through proportions, sightlines, circulation, product placement, material appearance, and the relationship between form and function.</p></div>
         <div class="step"><div class="num">03 · PRESENT</div><h3>Make the idea understandable</h3><p>Use multiple views and polished visualizations to help others evaluate a proposed design before a physical build.</p></div>
+      </div>
+    </section>
+    <section id="experience-stories" class="experience">
+      <div class="wrap">
+        <div class="experience-head">
+          <div class="eyebrow">Professional experience · Southwest Displays &amp; Events</div>
+          <h2>When a 10×10 booth wasn't enough.</h2>
+          <span class="experience-tag">Design problem-solving · Recalled professional project</span>
+          <p>A client wanted to reuse exhibit assets from previous events, including product displays, seating, demonstration stations, shelving, monitors, storage, counters, and branded structures. The proposed 10×10 booth couldn't accommodate everything. A new venue's higher pricing also meant the client faced a budget decision.</p>
+        </div>
+        <div class="footprints" aria-label="Illustrative comparison of proposed booth floor areas">
+          <div class="footprint">
+            <h3>Original proposal: 10×10</h3>
+            <p>100 sq. ft. · Insufficient room for all requested assets</p>
+            <svg viewBox="0 0 350 220" role="img" aria-label="Illustrative 10 foot by 10 foot square occupying one quarter of a comparison grid">
+              <rect x="118" y="42" width="110" height="110" fill="#dbeafe" stroke="#64748b" stroke-width="3" rx="2"/>
+              <path d="M118 42H228M118 97H228M118 152H228M118 42V152M173 42V152M228 42V152" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3 4"/>
+              <text x="173" y="92" text-anchor="middle" fill="#1e3a5f" font-weight="800" font-size="17">10×10</text>
+              <text x="173" y="112" text-anchor="middle" fill="#475569" font-size="12">100 sq. ft.</text>
+              <text x="173" y="181" text-anchor="middle" fill="#64748b" font-size="12">Original footprint</text>
+            </svg>
+          </div>
+          <div class="footprint">
+            <h3>Approved expansion: 20×20</h3>
+            <p>400 sq. ft. · Four times the original floor area</p>
+            <svg viewBox="0 0 350 220" role="img" aria-label="Illustrative 20 foot by 20 foot square divided into four 10 by 10 sections">
+              <rect x="75" y="12" width="170" height="170" rx="2" fill="#e0f2fe" stroke="#0284c7" stroke-width="3"/>
+              <path d="M160 12V182M75 97H245" stroke="#0284c7" stroke-width="2" stroke-dasharray="5 5"/>
+              <text x="160" y="94" text-anchor="middle" fill="#075985" font-weight="800" font-size="18">20×20</text>
+              <text x="160" y="114" text-anchor="middle" fill="#075985" font-size="12">400 sq. ft.</text>
+              <text x="160" y="208" text-anchor="middle" fill="#64748b" font-size="12">Approved footprint</text>
+            </svg>
+          </div>
+        </div>
+        <p class="experience-note"><strong>Illustration, not an original rendering:</strong> These diagrams compare floor area only. They do not reconstruct the client's actual exhibit layout.</p>
+        <div class="experience-flow">
+          <article><div class="num">01 · IDENTIFY</div><h3>Recognize the constraint</h3><p>I identified that the client's planned assets would not fit effectively within the originally proposed 10×10 booth.</p></article>
+          <article><div class="num">02 · RECOMMEND</div><h3>Offer a practical alternative</h3><p>I recommended expanding the booth footprint to 20×20. The client accepted the expansion after considering the larger-space decision.</p></article>
+          <article><div class="num">03 · EXECUTE</div><h3>Develop the approved concept</h3><p>After approval, I personally developed the expanded 20×20 exhibit design and its 3D renderings.</p></article>
+        </div>
+        <p class="experience-note"><strong>Project record:</strong> This account is based on my recollection of work at Southwest Displays &amp; Events. The original renderings are unavailable. It does not claim a confirmed installation, cost savings, or revenue increase. The client and salesperson already understood the economics of reusing existing assets; my contribution was identifying the spatial limitation and designing the accepted expansion.</p>
       </div>
     </section>
     <div id="projects">
