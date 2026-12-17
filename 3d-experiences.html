@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0f1420">
+  <meta name="description" content="Explore the thinking behind Nostalgia ReDrawn's 3D exhibit, retail counter, and point-of-purchase design projects.">
+  <link rel="canonical" href="https://nrd2019.github.io/nostalgia-redrawn-website/3d-experiences.html">
+  <link rel="icon" type="image/png" href="assets/branding/logo.png">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Three-Dimensional Experiences | Nostalgia ReDrawn">
+  <meta property="og:description" content="3D design projects, visual decisions, and the considerations behind exhibit and retail experiences.">
+  <meta property="og:image" content="https://nrd2019.github.io/nostalgia-redrawn-website/assets/previews/3d-design/4073---HANSA---10x20-exhibit-concept-1.jpg">
+  <title>Three-Dimensional Experiences | Nostalgia ReDrawn</title>
+  <style>
+    :root{color-scheme:light;--ink:#1d2430;--muted:#637184;--blue:#0284c7;--line:#dce4ed;--paper:#f6f8fb;--dark:#101723}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;color:var(--ink);background:var(--paper)}
+    a{color:inherit}a:focus-visible,button:focus-visible{outline:3px solid var(--blue);outline-offset:4px}
+    .wrap{width:min(1120px,calc(100% - 40px));margin-inline:auto}
+    .top{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+    .nav{min-height:70px;display:flex;align-items:center;gap:20px;justify-content:space-between}
+    .brand{font-weight:900;letter-spacing:.12em;text-decoration:none;font-size:.86rem}
+    .back{font-size:.86rem;font-weight:700;color:#0369a1;text-decoration:none}
+    .toplinks{display:flex;gap:22px;align-items:center}
+    .toplinks a{text-decoration:none;font-size:.85rem;font-weight:700}
+    .hero{background:var(--dark);color:#fff;overflow:hidden}
+    .hero-grid{display:grid;grid-template-columns:1fr 1.1fr;align-items:center;min-height:530px;gap:4vw}
+    .eyebrow{color:#38bdf8;text-transform:uppercase;letter-spacing:.2em;font-weight:800;font-size:.76rem}
+    h1{font-size:clamp(2.7rem,6.5vw,5.8rem);line-height:1.04;letter-spacing:-.055em;margin:18px 0 24px}
+    h2{font-size:clamp(2rem,4.3vw,3.4rem);line-height:1.14;letter-spacing:-.045em;margin:12px 0 18px}
+    h3{font-size:1.35rem;line-height:1.35;margin:0 0 12px}
+    p{margin:0 0 18px}.hero p{color:#c3cfdd;max-width:52ch;font-size:1.07rem}
+    .hero-art{height:100%;min-height:370px;position:relative;display:flex;align-items:center}
+    .hero-art img{display:block;width:100%;border-radius:18px;box-shadow:0 20px 70px rgba(0,0,0,.3);object-fit:cover}
+    .buttons{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:12px 19px;border-radius:8px;background:#0284c7;color:#fff;text-decoration:none;font-size:.9rem;font-weight:800}
+    .btn.light{background:#fff;color:var(--dark)}.btn.outline{background:transparent;color:inherit;border:1px solid #8190a2}
+    .intro{padding:90px 0 60px}.intro .lead{font-size:clamp(1.13rem,2.3vw,1.45rem);line-height:1.65;max-width:780px;color:#39485b}
+    .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:36px}
+    .step{background:#fff;border:1px solid var(--line);border-radius:13px;padding:24px}.num{font-weight:900;color:#0284c7;letter-spacing:.06em;font-size:.8rem;margin-bottom:14px}
+    .project{padding:82px 0;border-top:1px solid var(--line);scroll-margin-top:78px}
+    .project-head{display:flex;justify-content:space-between;gap:30px;align-items:end;margin-bottom:26px}
+    .project-head p{max-width:630px;color:var(--muted);margin:0}
+    .project-label{text-transform:uppercase;font-size:.78rem;font-weight:900;letter-spacing:.15em;color:#0284c7}
+    .hero-shot{background:#e8edf2;border-radius:16px;overflow:hidden;display:block}
+    .hero-shot img{width:100%;display:block;height:auto;max-height:630px;object-fit:contain}
+    .project-content{display:grid;grid-template-columns:1fr 1fr;gap:36px;margin-top:32px}
+    .project-content p,.project-content li{color:#536273}
+    .project-content ul{padding-left:22px;margin:8px 0 20px}
+    .fact{border-top:1px solid var(--line);padding-top:22px}
+    .gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:24px}
+    .gallery a{background:#e5eaf1;border-radius:12px;overflow:hidden;display:flex;align-items:center;justify-content:center;min-height:140px}
+    .gallery img{width:100%;height:auto;display:block}
+    .documents{padding-top:12px}.documents a{display:inline-block;color:#0369a1;font-weight:750;margin:0 18px 12px 0;overflow-wrap:anywhere}
+    .more{padding:80px 0;background:#17202e;color:white}
+    .more p{color:#c4cfda}.more .cards{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+    .more .cards article{border:1px solid #455365;border-radius:14px;overflow:hidden;background:#232e3d}
+    .more .cards img{width:100%;display:block;aspect-ratio:16/10;object-fit:contain;background:#eff3f7}
+    .more .cards div{padding:20px}.more a{color:#7dd3fc}
+    .cta{padding:75px 0;text-align:center}.cta p{color:var(--muted)}.cta .buttons{justify-content:center}
+    footer{background:#fff;border-top:1px solid var(--line);padding:24px 0;font-size:.82rem;color:var(--muted)}
+    footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+    @media(max-width:760px){
+      .wrap{width:min(100% - 32px,540px)}
+      .nav{min-height:60px}.toplinks{gap:12px}.toplinks a:not(.back){display:none}
+      .hero-grid{grid-template-columns:1fr;gap:0;padding:58px 0 30px}.hero-art{min-height:0;margin-top:30px}.hero-art img{max-height:350px;object-fit:contain}
+      .intro{padding:55px 0 42px}.steps{grid-template-columns:1fr;margin-top:25px}.step{padding:20px}
+      .project{padding:55px 0}.project-head{display:block}.project-content{grid-template-columns:1fr;gap:10px}.gallery{gap:10px}
+      .more{padding:55px 0}.more .cards{grid-template-columns:1fr}.cta{padding:60px 0}
+    }
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  </style>
+</head>
+<body>
+  <header class="top">
+    <nav class="wrap nav" aria-label="Page navigation">
+      <a class="brand" href="index.html">NRD / 3D DESIGN</a>
+      <div class="toplinks">
+        <a href="#projects">Projects</a>
+        <a href="#approach">Approach</a>
+        <a class="back" href="index.html#3d-design">← Back to portfolio</a>
+      </div>
+    </nav>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <div class="eyebrow">Nostalgia ReDrawn · Design thinking</div>
+          <h1>Three-Dimensional Experiences</h1>
+          <p>Beyond the final render: a closer look at the design considerations behind my exhibit concepts, retail environments, and point-of-purchase visuals.</p>
+          <div class="buttons">
+            <a class="btn" href="#projects">Explore projects ↓</a>
+            <a class="btn outline" href="index.html#3d-design">Full 3D gallery</a>
+          </div>
+        </div>
+        <div class="hero-art"><img src="assets/previews/3d-design/4073---HANSA---10x20-exhibit-concept-1.jpg" alt="HANSA 10 by 20 foot exhibition concept rendering" fetchpriority="high"></div>
+      </div>
+    </section>
+    <section id="approach" class="intro wrap">
+      <div class="eyebrow">My approach</div>
+      <h2>Design has to work beyond the screen.</h2>
+      <p class="lead">In my 3D design work, I consider how a concept communicates visually and how it could function in a real environment—from space and scale to presentation, materials, and production requirements.</p>
+      <div class="steps">
+        <div class="step"><div class="num">01 · UNDERSTAND</div><h3>Define the challenge</h3><p>What is the display meant to communicate? Who will interact with it? What space, brand, and practical constraints matter?</p></div>
+        <div class="step"><div class="num">02 · EXPLORE</div><h3>Develop the visual concept</h3><p>Think through proportions, sightlines, circulation, product placement, material appearance, and the relationship between form and function.</p></div>
+        <div class="step"><div class="num">03 · PRESENT</div><h3>Make the idea understandable</h3><p>Use multiple views and polished visualizations to help others evaluate a proposed design before a physical build.</p></div>
+      </div>
+    </section>
+    <div id="projects">
+      <section id="hansa" class="project">
+        <div class="wrap">
+          <div class="project-head"><div><div class="project-label">01 · Exhibit design</div><h2>HANSA · 10×20 Exhibit Concept</h2></div><p>Designing for a defined footprint means considering both the exhibit's visual presence and the way its components share a limited space.</p></div>
+          <a class="hero-shot" href="assets/3d-design/4073---HANSA---10x20-exhibit-concept-1.jpg" target="_blank" rel="noopener noreferrer" aria-label="Open full-resolution HANSA exhibit rendering"><img loading="lazy" src="assets/previews/3d-design/4073---HANSA---10x20-exhibit-concept-1.jpg" alt="HANSA exhibit concept, first rendering"></a>
+          <div class="project-content">
+            <div><h3>What the design communicates</h3><p>The renderings present a trade-show exhibit concept from more than one viewpoint, making the layout and overall presentation easier to examine.</p></div>
+            <div class="fact"><h3>Design questions worth asking</h3><ul><li>Where should attention go first as an attendee approaches?</li><li>How does the 10×20 footprint shape display placement and circulation?</li><li>Which views best communicate scale, brand presence, and usability?</li></ul></div>
+          </div>
+          <div class="gallery"><a href="assets/3d-design/4073---HANSA---10x20-exhibit-concept-3.jpg" target="_blank" rel="noopener noreferrer"><img loading="lazy" src="assets/previews/3d-design/4073---HANSA---10x20-exhibit-concept-3.jpg" alt="HANSA exhibit concept second view"></a><a href="assets/3d-design/4073---HANSA---10x20-exhibit-concept-1.jpg" target="_blank" rel="noopener noreferrer"><img loading="lazy" src="assets/previews/3d-design/4073---HANSA---10x20-exhibit-concept-1.jpg" alt="HANSA exhibit concept alternate full view"></a></div>
+          <div class="documents"><a href="assets/3d-design/4073%20-%20HANSA%20-%2010x20%20exhibit%20concept.pdf" target="_blank" rel="noopener noreferrer">View exhibit presentation PDF ↗</a></div>
+        </div>
+      </section>
+      <section id="nespresso" class="project">
+        <div class="wrap">
+          <div class="project-head"><div><div class="project-label">02 · Retail environment</div><h2>Nespresso · Counter Concept</h2></div><p>A retail counter has to make products approachable while supporting a coherent brand presentation.</p></div>
+          <a class="hero-shot" href="assets/3d-design/Nespresso--counter-concept--1-6-17-1.jpg" target="_blank" rel="noopener noreferrer" aria-label="Open full-resolution retail counter concept"><img loading="lazy" src="assets/previews/3d-design/Nespresso--counter-concept--1-6-17-1.jpg" alt="Nespresso counter visualization"></a>
+          <div class="project-content">
+            <div><h3>What the renderings demonstrate</h3><p>Several viewpoints of the same counter concept show the relationship between form, product presentation, and the customer's visual experience.</p></div>
+            <div class="fact"><h3>Design questions worth asking</h3><ul><li>How clearly does a customer understand the product presentation?</li><li>Which materials, proportions, and details establish the intended character?</li><li>What must the visualization show to support a stakeholder review?</li></ul></div>
+          </div>
+          <div class="gallery">
+            <a href="assets/3d-design/Nespresso--counter-concept--1-6-17-2.jpg" target="_blank" rel="noopener noreferrer"><img loading="lazy" src="assets/previews/3d-design/Nespresso--counter-concept--1-6-17-2.jpg" alt="Retail counter alternative view"></a>
+            <a href="assets/3d-design/Nespresso--counter-concept--1-6-17-3.jpg" target="_blank" rel="noopener noreferrer"><img loading="lazy" src="assets/previews/3d-design/Nespresso--counter-concept--1-6-17-3.jpg" alt="Retail counter additional view"></a>
+          </div>
+          <div class="documents"><a href="assets/3d-design/Nespresso%20%20counter%20concept%20%201-6-17.pdf" target="_blank" rel="noopener noreferrer">View counter concept PDF ↗</a></div>
+        </div>
+      </section>
+      <section id="pos" class="project">
+        <div class="wrap">
+          <div class="project-head"><div><div class="project-label">03 · Point-of-purchase</div><h2>Retail POP Display Concept</h2></div><p>Point-of-purchase displays bring product presentation, visual hierarchy, and practical placement together.</p></div>
+          <a class="hero-shot" href="assets/3d-design/POS_Display_1.jpg" target="_blank" rel="noopener noreferrer" aria-label="Open full-resolution point-of-purchase rendering"><img loading="lazy" src="assets/previews/3d-design/POS_Display_1.jpg" alt="Point of purchase display concept"></a>
+          <div class="project-content">
+            <div><h3>From form to presentation</h3><p>The multiple renders make it possible to study the display as a three-dimensional object rather than relying on a single polished angle.</p></div>
+            <div class="fact"><h3>Design questions worth asking</h3><ul><li>What should stand out first on a busy retail floor?</li><li>How might product access, placement, and footprint affect the form?</li><li>Which details should be communicated before production review?</li></ul></div>
+          </div>
+          <div class="gallery"><a href="assets/3d-design/POS_Display_Final_3_blur.jpg" target="_blank" rel="noopener noreferrer"><img loading="lazy" src="assets/previews/3d-design/POS_Display_Final_3_blur.jpg" alt="Point of purchase display second view"></a><a href="assets/3d-design/POS_Display_Final_5.jpg" target="_blank" rel="noopener noreferrer"><img loading="lazy" src="assets/previews/3d-design/POS_Display_Final_5.jpg" alt="Point of purchase display third view"></a></div>
+        </div>
+      </section>
+    </div>
+    <section class="more"><div class="wrap">
+      <div class="eyebrow">More 3D work</div><h2>Other ways of thinking in three dimensions</h2>
+      <p>Different applications call for different visual priorities. The portfolio also includes vehicle and product visualization work.</p>
+      <div class="cards">
+        <article><a href="assets/3d-design/fg_truck.jpg" target="_blank" rel="noopener noreferrer"><img loading="lazy" src="assets/previews/3d-design/fg_truck.jpg" alt="Vehicle visualization"></a><div><h3>Vehicle Visualization</h3><p>Exploring form, context, and presentation for a vehicle concept.</p></div></article>
+        <article><a href="assets/3d-design/bottle_presentation_labels.jpg" target="_blank" rel="noopener noreferrer"><img loading="lazy" src="assets/previews/3d-design/bottle_presentation_labels.jpg" alt="Bottle presentation and label visualization"></a><div><h3>Product Presentation</h3><p>Bringing packaging, label graphics, and three-dimensional presentation together.</p></div></article>
+      </div>
+    </div></section>
+    <section class="cta wrap"><div class="eyebrow">Continue exploring</div><h2>See the complete body of work.</h2><p>This page highlights design considerations behind selected projects. The main portfolio contains additional renderings and project documents.</p>
+      <div class="buttons"><a href="index.html#3d-design" class="btn">View full gallery</a><a href="index.html#contact" class="btn outline">Get in touch</a></div>
+    </section>
+  </main>
+  <footer><div class="wrap"><span>© <span id="year"></span> Nostalgia ReDrawn</span><a href="index.html">Back to main website ↑</a></div></footer>
+  <script>document.getElementById('year').textContent=new Date().getFullYear();</script>
+</body></html>
